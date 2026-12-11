@@ -797,7 +797,6 @@ export function App() {
         )}
 
       </main>
-      </div>
 
       {/* Modals */}
       <CensoSchoolsManagerModal
@@ -931,12 +930,13 @@ export function App() {
       />
 
       {/* Footer */}
-      <footer className="border-t border-slate-900 bg-slate-950 py-4 text-center text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span>Analisador de Relatórios Escolares & Censo • Processamento Local e Seguro</span>
-          <span className="text-[11px] text-slate-600">Alunos Desduplicados • Suporte multi-ano CSV/XLSX</span>
+      <footer className="border-t border-slate-200 bg-white py-3.5 text-xs text-slate-500">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span>CENSO — Analisador de Relatórios Escolares • Processamento Local e Seguro</span>
+          <span className="text-[11px] text-slate-400">Alunos Desduplicados • Suporte multi-ano CSV/XLSX</span>
         </div>
       </footer>
+      </div>
 
     </div>
   );
