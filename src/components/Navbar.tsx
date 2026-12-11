@@ -150,7 +150,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 title="Clique para escolher quais escolas deseja analisar"
               >
                 <Building2 className={`w-4 h-4 ${isAllSelected ? 'text-blue-600' : 'text-purple-600'}`} />
-                <span className="max-w-[210px] truncate font-bold">
+                <span className="max-w-[140px] xl:max-w-[175px] truncate font-bold">
                   {getButtonLabel()}
                 </span>
                 <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
@@ -505,7 +505,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <select
                       value={selectedYear}
                       onChange={(e) => onSelectYear(e.target.value)}
-                      className="bg-transparent text-xs text-slate-900 font-extrabold focus:outline-none cursor-pointer pr-1"
+                      className="bg-transparent text-xs text-slate-900 font-extrabold focus:outline-none cursor-pointer pr-1 whitespace-nowrap"
                     >
                       {baseYears.map(yr => {
                         const hasData = availableYears.includes(yr);
@@ -542,7 +542,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5 text-slate-500" />
-              <span className="hidden xl:inline">Impresso</span>
+              <span className="hidden 2xl:inline">Impresso</span>
             </button>
 
             {/* Relatórios de Análise & Auditoria Cruzada Button */}
@@ -553,7 +553,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 transition-colors cursor-pointer"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-slate-500" />
-                <span className="hidden xl:inline">Auditoria</span>
+                <span className="hidden 2xl:inline">Auditoria</span>
               </button>
             )}
 
