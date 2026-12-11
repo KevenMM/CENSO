@@ -456,22 +456,22 @@ export const AuditTab: React.FC<AuditTabProps> = ({
     <div className="space-y-6">
 
       {/* Banner Superior da Aba de Auditoria */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-5 shadow-lg text-slate-100 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs text-slate-900 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div className="flex items-center space-x-3.5">
           <div className="p-3 bg-blue-500/10 text-blue-400 rounded-2xl border border-blue-500/20 shrink-0">
             <ShieldAlert className="w-7 h-7" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <h2 className="text-lg font-black text-white tracking-tight">
+              <h2 className="text-lg font-black text-slate-900 tracking-tight">
                 Auditoria & Validação do Censo Escolar ({year})
               </h2>
-              <span className="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 text-[10px] font-bold border border-blue-500/30">
+              <span className="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-700 text-[10px] font-bold border border-blue-500/30">
                 Central de Controle
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Verificação inteligente de inconsistências em <strong className="text-white font-semibold">{dataset.students.length} alunos</strong>, <strong className="text-white font-semibold">{dataset.teachers.length} docentes</strong> e <strong className="text-white font-semibold">{dataset.classes.length} turmas</strong> de <strong className="text-blue-300 font-semibold">{schoolName}</strong>.
+            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+              Verificação inteligente de inconsistências em <strong className="text-white font-semibold">{dataset.students.length} alunos</strong>, <strong className="text-white font-semibold">{dataset.teachers.length} docentes</strong> e <strong className="text-white font-semibold">{dataset.classes.length} turmas</strong> de <strong className="text-blue-700 font-semibold">{schoolName}</strong>.
             </p>
           </div>
         </div>
@@ -480,7 +480,7 @@ export const AuditTab: React.FC<AuditTabProps> = ({
           {onOpenAuditReportsModal && (
             <button
               onClick={onOpenAuditReportsModal}
-              className="px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white border border-purple-500 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer shadow-md"
+              className="px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white border border-purple-500 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer shadow-xs"
             >
               <ShieldCheck className="w-4 h-4 text-purple-200" />
               <span>Gerar Relatório de Erros & Auditoria Cruzada</span>
@@ -509,56 +509,56 @@ export const AuditTab: React.FC<AuditTabProps> = ({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div
           onClick={() => setSelectedSeverity('all')}
-          className={`bg-slate-900 border rounded-2xl p-4 cursor-pointer transition-all ${
-            selectedSeverity === 'all' ? 'border-blue-500 ring-2 ring-blue-500/20 bg-slate-850' : 'border-slate-800 hover:border-slate-700'
+          className={`bg-white border rounded-2xl p-4 cursor-pointer transition-all ${
+            selectedSeverity === 'all' ? 'border-blue-500 ring-2 ring-blue-500/20 bg-slate-850' : 'border-slate-200 hover:border-slate-200'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total de Inconsistências</span>
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total de Inconsistências</span>
             <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">
               <ShieldAlert className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl font-black text-white mt-2">{auditResult.totalAlerts}</p>
-          <p className="text-[11px] text-slate-400 mt-1">Registros requerendo atenção</p>
+          <p className="text-2xl font-black text-slate-900 mt-2">{auditResult.totalAlerts}</p>
+          <p className="text-[11px] text-slate-500 mt-1">Registros requerendo atenção</p>
         </div>
 
         <div
           onClick={() => setSelectedSeverity('critico')}
-          className={`bg-slate-900 border rounded-2xl p-4 cursor-pointer transition-all ${
-            selectedSeverity === 'critico' ? 'border-red-500 ring-2 ring-red-500/20 bg-slate-850' : 'border-slate-800 hover:border-slate-700'
+          className={`bg-white border rounded-2xl p-4 cursor-pointer transition-all ${
+            selectedSeverity === 'critico' ? 'border-red-500 ring-2 ring-red-500/20 bg-slate-850' : 'border-slate-200 hover:border-slate-200'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-red-400 uppercase tracking-wider">Alertas Críticos</span>
-            <div className="w-8 h-8 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center font-bold">
+            <span className="text-[11px] font-bold text-red-700 uppercase tracking-wider">Alertas Críticos</span>
+            <div className="w-8 h-8 rounded-xl bg-red-500/10 text-red-700 flex items-center justify-center font-bold">
               <AlertTriangle className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl font-black text-red-400 mt-2">{auditResult.criticoTotal}</p>
-          <p className="text-[11px] text-slate-400 mt-1">Distorção 2+ anos, CPF e 0h</p>
+          <p className="text-2xl font-black text-red-700 mt-2">{auditResult.criticoTotal}</p>
+          <p className="text-[11px] text-slate-500 mt-1">Distorção 2+ anos, CPF e 0h</p>
         </div>
 
         <div
           onClick={() => setSelectedSeverity('atencao')}
-          className={`bg-slate-900 border rounded-2xl p-4 cursor-pointer transition-all ${
-            selectedSeverity === 'atencao' ? 'border-amber-500 ring-2 ring-amber-500/20 bg-slate-850' : 'border-slate-800 hover:border-slate-700'
+          className={`bg-white border rounded-2xl p-4 cursor-pointer transition-all ${
+            selectedSeverity === 'atencao' ? 'border-amber-500 ring-2 ring-amber-500/20 bg-slate-850' : 'border-slate-200 hover:border-slate-200'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wider">Atenção Preventiva</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold">
+            <span className="text-[11px] font-bold text-amber-700 uppercase tracking-wider">Atenção Preventiva</span>
+            <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center font-bold">
               <Clock className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl font-black text-amber-400 mt-2">{auditResult.atencaoTotal}</p>
-          <p className="text-[11px] text-slate-400 mt-1">1 Ano acima da faixa e SAEB</p>
+          <p className="text-2xl font-black text-amber-700 mt-2">{auditResult.atencaoTotal}</p>
+          <p className="text-[11px] text-slate-500 mt-1">1 Ano acima da faixa e SAEB</p>
         </div>
 
         <div
           onClick={() => setSelectedSeverity('info')}
-          className={`bg-slate-900 border rounded-2xl p-4 cursor-pointer transition-all ${
-            selectedSeverity === 'info' ? 'border-sky-500 ring-2 ring-sky-500/20 bg-slate-850' : 'border-slate-800 hover:border-slate-700'
+          className={`bg-white border rounded-2xl p-4 cursor-pointer transition-all ${
+            selectedSeverity === 'info' ? 'border-sky-500 ring-2 ring-sky-500/20 bg-slate-850' : 'border-slate-200 hover:border-slate-200'
           }`}
         >
           <div className="flex items-center justify-between">
@@ -568,23 +568,23 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             </div>
           </div>
           <p className="text-2xl font-black text-sky-400 mt-2">{auditResult.infoTotal}</p>
-          <p className="text-[11px] text-slate-400 mt-1">Campos secundários / Raça</p>
+          <p className="text-[11px] text-slate-500 mt-1">Campos secundários / Raça</p>
         </div>
       </div>
 
       {/* SEÇÃO 1: CONFIGURAÇÃO DE REGRA/CRITÉRIO DE IDADE */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
           <div className="flex items-center space-x-3">
             <div className="p-2.5 bg-indigo-500/10 text-indigo-400 rounded-xl border border-indigo-500/20">
               <Sliders className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-100 flex items-center space-x-2">
+              <h3 className="text-sm font-bold text-slate-900 flex items-center space-x-2">
                 <span>Critério Oficial de Cálculo de Idade / Data de Corte</span>
                 <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-extrabold">Salvo Automaticamente</span>
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5">
                 Escolha a regra utilizada para determinar a idade do aluno e calcular a distorção idade-série.
               </p>
             </div>
@@ -596,8 +596,8 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             onClick={() => handleCriterionChange('inep_birth_year')}
             className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
               criterion === 'inep_birth_year'
-                ? 'bg-blue-600/10 border-blue-500 text-white ring-2 ring-blue-500/20'
-                : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
+                ? 'bg-blue-50 border-blue-500 text-blue-900 ring-2 ring-blue-500/20'
+                : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-200'
             }`}
           >
             <div>
@@ -605,12 +605,12 @@ export const AuditTab: React.FC<AuditTabProps> = ({
                 <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">Regra Padrão INEP / MEC</span>
                 {criterion === 'inep_birth_year' && <CheckCircle2 className="w-4 h-4 text-blue-400" />}
               </div>
-              <h4 className="text-sm font-bold mt-1 text-slate-100">Ano de Nascimento (Inep)</h4>
-              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                Calcula a idade completada no ano do Censo (<strong className="text-slate-200">{year} - AnoNasc</strong>). O Inep considera distorção oficial quando o atraso é de <strong className="text-blue-300">2 ou mais anos</strong>.
+              <h4 className="text-sm font-bold mt-1 text-slate-900">Ano de Nascimento (Inep)</h4>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Calcula a idade completada no ano do Censo (<strong className="text-slate-800">{year} - AnoNasc</strong>). O Inep considera distorção oficial quando o atraso é de <strong className="text-blue-700">2 ou mais anos</strong>.
               </p>
             </div>
-            <div className="mt-3 pt-2 border-t border-slate-800/60 text-[10px] text-blue-300/80 font-mono">
+            <div className="mt-3 pt-2 border-t border-slate-200/60 text-[10px] text-blue-700/80 font-mono">
               Idade = {year} - AnoNascimento
             </div>
           </div>
@@ -619,21 +619,21 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             onClick={() => handleCriterionChange('march_31')}
             className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
               criterion === 'march_31'
-                ? 'bg-blue-600/10 border-blue-500 text-white ring-2 ring-blue-500/20'
-                : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
+                ? 'bg-blue-50 border-blue-500 text-blue-900 ring-2 ring-blue-500/20'
+                : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-200'
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">Data de Corte Escolar</span>
-                {criterion === 'march_31' && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
+                <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Data de Corte Escolar</span>
+                {criterion === 'march_31' && <CheckCircle2 className="w-4 h-4 text-emerald-700" />}
               </div>
-              <h4 className="text-sm font-bold mt-1 text-slate-100">31 de Março (CNE / CEB)</h4>
-              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                Calcula a idade exata do aluno no dia <strong className="text-slate-200">31/03/{year}</strong> conforme as diretrizes do Conselho Nacional de Educação para ingresso na Educação Infantil e 1º Ano.
+              <h4 className="text-sm font-bold mt-1 text-slate-900">31 de Março (CNE / CEB)</h4>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Calcula a idade exata do aluno no dia <strong className="text-slate-800">31/03/{year}</strong> conforme as diretrizes do Conselho Nacional de Educação para ingresso na Educação Infantil e 1º Ano.
               </p>
             </div>
-            <div className="mt-3 pt-2 border-t border-slate-800/60 text-[10px] text-emerald-300/80 font-mono">
+            <div className="mt-3 pt-2 border-t border-slate-200/60 text-[10px] text-emerald-800/80 font-mono">
               Corte Exato em 31/03/{year}
             </div>
           </div>
@@ -642,8 +642,8 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             onClick={() => handleCriterionChange('may_last_wednesday')}
             className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
               criterion === 'may_last_wednesday'
-                ? 'bg-blue-600/10 border-blue-500 text-white ring-2 ring-blue-500/20'
-                : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
+                ? 'bg-blue-50 border-blue-500 text-blue-900 ring-2 ring-blue-500/20'
+                : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-200'
             }`}
           >
             <div>
@@ -651,12 +651,12 @@ export const AuditTab: React.FC<AuditTabProps> = ({
                 <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">Data do Censo Escolar</span>
                 {criterion === 'may_last_wednesday' && <CheckCircle2 className="w-4 h-4 text-purple-400" />}
               </div>
-              <h4 className="text-sm font-bold mt-1 text-slate-100">Última Quarta de Maio</h4>
-              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+              <h4 className="text-sm font-bold mt-1 text-slate-900">Última Quarta de Maio</h4>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
                 Calcula a idade do aluno exatamente na data de referência da coleta do Censo (<strong className="text-purple-300">{formattedLastWedMay}</strong>).
               </p>
             </div>
-            <div className="mt-3 pt-2 border-t border-slate-800/60 text-[10px] text-purple-300/80 font-mono">
+            <div className="mt-3 pt-2 border-t border-slate-200/60 text-[10px] text-purple-300/80 font-mono">
               Corte Exato em {formattedLastWedMay}
             </div>
           </div>
@@ -664,9 +664,9 @@ export const AuditTab: React.FC<AuditTabProps> = ({
       </div>
 
       {/* SEÇÃO 2: FILTROS INTERATIVOS POR FAIXA ETÁRIA */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-2">
+          <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center space-x-2">
             <Filter className="w-4 h-4 text-blue-400" />
             <span>Filtro Dinâmico por Classificação Etária ({criterion === 'inep_birth_year' ? 'Regra INEP' : criterion === 'march_31' ? 'Corte 31/03' : 'Corte Maio'})</span>
           </h3>
@@ -689,11 +689,11 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             onClick={() => setShowIdeal(!showIdeal)}
             className={`px-3 py-2 rounded-xl text-xs font-bold border transition-all flex items-center space-x-2 cursor-pointer ${
               showIdeal
-                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 shadow-xs'
-                : 'bg-slate-950 text-slate-500 border-slate-800 hover:text-slate-300'
+                ? 'bg-emerald-500/20 text-emerald-800 border-emerald-500/40 shadow-xs'
+                : 'bg-slate-50 text-slate-500 border-slate-200 hover:text-slate-700'
             }`}
           >
-            <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${showIdeal ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-700'}`}>
+            <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${showIdeal ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-200'}`}>
               {showIdeal && <CheckCircle2 className="w-3 h-3 stroke-[3]" />}
             </div>
             <span>Faixa Etária Ideal ({auditResult.ageDistribution.idealCount})</span>
@@ -703,11 +703,11 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             onClick={() => setShowAbove1(!showAbove1)}
             className={`px-3 py-2 rounded-xl text-xs font-bold border transition-all flex items-center space-x-2 cursor-pointer ${
               showAbove1
-                ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 shadow-xs'
-                : 'bg-slate-950 text-slate-500 border-slate-800 hover:text-slate-300'
+                ? 'bg-amber-500/20 text-amber-800 border-amber-500/40 shadow-xs'
+                : 'bg-slate-50 text-slate-500 border-slate-200 hover:text-slate-700'
             }`}
           >
-            <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${showAbove1 ? 'bg-amber-500 border-amber-400 text-slate-950' : 'border-slate-700'}`}>
+            <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${showAbove1 ? 'bg-amber-500 border-amber-400 text-slate-950' : 'border-slate-200'}`}>
               {showAbove1 && <CheckCircle2 className="w-3 h-3 stroke-[3]" />}
             </div>
             <span>1 Ano Acima da Faixa ({auditResult.ageDistribution.above1Count})</span>
@@ -717,11 +717,11 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             onClick={() => setShowDistortion(!showDistortion)}
             className={`px-3 py-2 rounded-xl text-xs font-bold border transition-all flex items-center space-x-2 cursor-pointer ${
               showDistortion
-                ? 'bg-red-500/20 text-red-300 border-red-500/40 shadow-xs'
-                : 'bg-slate-950 text-slate-500 border-slate-800 hover:text-slate-300'
+                ? 'bg-red-500/20 text-red-700 border-red-500/40 shadow-xs'
+                : 'bg-slate-50 text-slate-500 border-slate-200 hover:text-slate-700'
             }`}
           >
-            <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${showDistortion ? 'bg-red-500 border-red-400 text-slate-950' : 'border-slate-700'}`}>
+            <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${showDistortion ? 'bg-red-500 border-red-400 text-slate-950' : 'border-slate-200'}`}>
               {showDistortion && <CheckCircle2 className="w-3 h-3 stroke-[3]" />}
             </div>
             <span>Distorção INEP (2+ Anos) ({auditResult.ageDistribution.distortionCount})</span>
@@ -732,10 +732,10 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             className={`px-3 py-2 rounded-xl text-xs font-bold border transition-all flex items-center space-x-2 cursor-pointer ${
               showBelow
                 ? 'bg-sky-500/20 text-sky-300 border-sky-500/40 shadow-xs'
-                : 'bg-slate-950 text-slate-500 border-slate-800 hover:text-slate-300'
+                : 'bg-slate-50 text-slate-500 border-slate-200 hover:text-slate-700'
             }`}
           >
-            <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${showBelow ? 'bg-sky-500 border-sky-400 text-slate-950' : 'border-slate-700'}`}>
+            <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${showBelow ? 'bg-sky-500 border-sky-400 text-slate-950' : 'border-slate-200'}`}>
               {showBelow && <CheckCircle2 className="w-3 h-3 stroke-[3]" />}
             </div>
             <span>Abaixo da Faixa ({auditResult.ageDistribution.belowCount})</span>
@@ -746,10 +746,10 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             className={`px-3 py-2 rounded-xl text-xs font-bold border transition-all flex items-center space-x-2 cursor-pointer ${
               showUnknown
                 ? 'bg-purple-500/20 text-purple-300 border-purple-500/40 shadow-xs'
-                : 'bg-slate-950 text-slate-500 border-slate-800 hover:text-slate-300'
+                : 'bg-slate-50 text-slate-500 border-slate-200 hover:text-slate-700'
             }`}
           >
-            <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${showUnknown ? 'bg-purple-500 border-purple-400 text-slate-950' : 'border-slate-700'}`}>
+            <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${showUnknown ? 'bg-purple-500 border-purple-400 text-slate-950' : 'border-slate-200'}`}>
               {showUnknown && <CheckCircle2 className="w-3 h-3 stroke-[3]" />}
             </div>
             <span>Sem Data Nasc. ({auditResult.ageDistribution.unknownCount})</span>
@@ -759,7 +759,7 @@ export const AuditTab: React.FC<AuditTabProps> = ({
 
       {/* SEÇÃO 3: NAVEGAÇÃO POR GRUPOS DE AUDITORIA (CARDS) */}
       <div className="space-y-3">
-        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Módulos de Auditoria do Censo</h3>
+        <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Módulos de Auditoria do Censo</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
           <div
@@ -767,16 +767,16 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
               selectedGroupKey === 'all'
                 ? 'bg-blue-600/10 border-blue-500 ring-2 ring-blue-500/20'
-                : 'bg-slate-900 border-slate-800 hover:border-slate-700'
+                : 'bg-white border-slate-200 hover:border-slate-200'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-200">Todos Os Alertas</span>
-              <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-bold">
+              <span className="text-xs font-bold text-slate-800">Todos Os Alertas</span>
+              <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">
                 {auditResult.totalAlerts}
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 mt-1">Visão unificada das inconsistências</p>
+            <p className="text-[11px] text-slate-500 mt-1">Visão unificada das inconsistências</p>
           </div>
 
           {auditResult.groups.map((group) => {
@@ -788,18 +788,18 @@ export const AuditTab: React.FC<AuditTabProps> = ({
                 className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between ${
                   isSelected
                     ? 'bg-blue-600/10 border-blue-500 ring-2 ring-blue-500/20'
-                    : 'bg-slate-900 border-slate-800 hover:border-slate-700'
+                    : 'bg-white border-slate-200 hover:border-slate-200'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-xs font-bold text-slate-200 leading-snug break-words">{group.title}</span>
+                  <span className="text-xs font-bold text-slate-800 leading-snug break-words">{group.title}</span>
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
-                    group.criticoCount > 0 ? 'bg-red-500/20 text-red-300' : 'bg-slate-800 text-slate-300'
+                    group.criticoCount > 0 ? 'bg-red-500/20 text-red-700' : 'bg-slate-100 text-slate-700'
                   }`}>
                     {group.totalCount}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-2 leading-normal break-words">{group.description}</p>
+                <p className="text-[11px] text-slate-500 mt-2 leading-normal break-words">{group.description}</p>
               </div>
             );
           })}
@@ -807,9 +807,9 @@ export const AuditTab: React.FC<AuditTabProps> = ({
       </div>
 
       {/* SEÇÃO 4: BARRA DE PESQUISA, FILTROS DE AUDITORIA E TABELA DE ALERTAS */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-lg space-y-4 p-5">
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs space-y-4 p-5">
 
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pb-3 border-b border-slate-200">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -817,15 +817,15 @@ export const AuditTab: React.FC<AuditTabProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar por aluno, professor, CPF, ID Inep, turma ou palavra-chave..."
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-hidden focus:border-blue-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 placeholder:text-slate-500 focus:outline-hidden focus:border-blue-500"
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+          <div className="flex flex-wrap items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-200">
             <button
               onClick={() => setSelectedTypeFilter('all')}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                selectedTypeFilter === 'all' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                selectedTypeFilter === 'all' ? 'bg-blue-600 text-white' : 'text-slate-500 hover:text-white'
               }`}
             >
               Todos ({allAlertItems.length})
@@ -833,7 +833,7 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             <button
               onClick={() => setSelectedTypeFilter('student')}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                selectedTypeFilter === 'student' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                selectedTypeFilter === 'student' ? 'bg-blue-600 text-white' : 'text-slate-500 hover:text-white'
               }`}
             >
               Alunos ({typeCounts.student})
@@ -841,7 +841,7 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             <button
               onClick={() => setSelectedTypeFilter('teacher')}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                selectedTypeFilter === 'teacher' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                selectedTypeFilter === 'teacher' ? 'bg-blue-600 text-white' : 'text-slate-500 hover:text-white'
               }`}
             >
               Profissionais ({typeCounts.teacher})
@@ -849,7 +849,7 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             <button
               onClick={() => setSelectedTypeFilter('class')}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                selectedTypeFilter === 'class' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                selectedTypeFilter === 'class' ? 'bg-blue-600 text-white' : 'text-slate-500 hover:text-white'
               }`}
             >
               Turmas ({typeCounts.classCount})
@@ -857,11 +857,11 @@ export const AuditTab: React.FC<AuditTabProps> = ({
           </div>
 
           <div className="flex items-center space-x-2">
-            <span className="text-xs text-slate-400 font-semibold shrink-0">Status:</span>
+            <span className="text-xs text-slate-500 font-semibold shrink-0">Status:</span>
             <select
               value={auditStatusFilter}
               onChange={(e) => setAuditStatusFilter(e.target.value as any)}
-              className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-hidden focus:border-blue-500 cursor-pointer"
+              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-hidden focus:border-blue-500 cursor-pointer"
             >
               <option value="all">Ver Todos os Registros</option>
               <option value="pendente">Apenas Pendentes de Revisão</option>
@@ -870,9 +870,9 @@ export const AuditTab: React.FC<AuditTabProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="flex items-center justify-between text-xs text-slate-500">
           <span>
-            Exibindo <strong className="text-white font-bold">{filteredItems.length}</strong> de <strong className="text-white font-bold">{allAlertItems.length}</strong> inconsistências encontradas
+            Exibindo <strong className="text-slate-900 font-bold">{filteredItems.length}</strong> de <strong className="text-slate-900 font-bold">{allAlertItems.length}</strong> inconsistências encontradas
           </span>
           {(selectedGroupKey !== 'all' || selectedSeverity !== 'all' || selectedTypeFilter !== 'all' || auditStatusFilter !== 'all' || searchQuery !== '') && (
             <button
@@ -905,26 +905,26 @@ export const AuditTab: React.FC<AuditTabProps> = ({
 
               const sevBadgeClass =
                 sevKey === 'critico'
-                  ? 'bg-red-500/20 text-red-300 border-red-500/30'
+                  ? 'bg-red-500/20 text-red-700 border-red-500/30'
                   : sevKey === 'atencao'
-                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                  ? 'bg-amber-500/20 text-amber-800 border-amber-500/30'
                   : 'bg-sky-500/20 text-sky-300 border-sky-500/30';
 
               return (
-                <div key={sevKey} className="border border-slate-800 rounded-xl overflow-hidden">
-                  <div className={`px-4 py-2.5 font-bold text-xs uppercase border-b border-slate-800 flex items-center justify-between ${sevBadgeClass}`}>
+                <div key={sevKey} className="border border-slate-200 rounded-xl overflow-hidden">
+                  <div className={`px-4 py-2.5 font-bold text-xs uppercase border-b border-slate-200 flex items-center justify-between ${sevBadgeClass}`}>
                     <span className="flex items-center space-x-2">
                       <ShieldAlert className="w-4 h-4" />
                       <span>{sevTitle}</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-slate-900/60 text-[10px] font-extrabold">
+                    <span className="px-2 py-0.5 rounded-full bg-slate-50 text-[10px] font-extrabold">
                       {itemsInSev.length} registro(s)
                     </span>
                   </div>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs text-slate-300">
-                      <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+                    <table className="w-full text-left text-xs text-slate-700">
+                      <thead className="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200">
                         <tr>
                           <th className="py-3 px-4">Registro / Aluno</th>
                           <th className="py-3 px-4">ID INEP</th>
@@ -942,18 +942,18 @@ export const AuditTab: React.FC<AuditTabProps> = ({
                             item.student?.schoolName || item.teacher?.schoolName || item.classItem?.schoolName;
 
                           return (
-                            <tr key={item.id} className={`hover:bg-slate-800/40 transition-colors ${isConfirmed ? 'opacity-75 bg-slate-950/40' : ''}`}>
-                              <td className="py-3.5 px-4 font-bold text-slate-100">
+                            <tr key={item.id} className={`hover:bg-slate-100/70 transition-colors ${isConfirmed ? 'opacity-75 bg-slate-50/40' : ''}`}>
+                              <td className="py-3.5 px-4 font-bold text-slate-900">
                                 <div className="flex flex-col">
                                   <div className="flex items-center space-x-2">
-                                    <span className="text-sm font-extrabold text-white">{item.title}</span>
+                                    <span className="text-sm font-extrabold text-slate-900">{item.title}</span>
                                     {isConfirmed && (
-                                      <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold border border-emerald-500/30">
+                                      <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800 text-[9px] font-bold border border-emerald-500/30">
                                         Confirmado
                                       </span>
                                     )}
                                   </div>
-                                  <span className="text-[11px] text-slate-400 font-normal">
+                                  <span className="text-[11px] text-slate-500 font-normal">
                                     {item.student
                                       ? `${item.student.nomeTurma || 'Turma N/I'} • ${item.student.etapaEnsino || ''}`
                                       : item.teacher
@@ -964,19 +964,19 @@ export const AuditTab: React.FC<AuditTabProps> = ({
                                 </div>
                               </td>
 
-                              <td className="py-3.5 px-4 font-mono font-bold text-blue-300 text-xs">
+                              <td className="py-3.5 px-4 font-mono font-bold text-blue-700 text-xs">
                                 {inepId}
                               </td>
 
-                              <td className="py-3.5 px-4 text-xs font-semibold text-slate-200 leading-normal">
+                              <td className="py-3.5 px-4 text-xs font-semibold text-slate-800 leading-normal">
                                 {item.categoryTitle}
                               </td>
 
-                              <td className="py-3.5 px-4 max-w-xs text-slate-300 text-xs">
+                              <td className="py-3.5 px-4 max-w-xs text-slate-700 text-xs">
                                 {item.description}
                               </td>
 
-                              <td className="py-3.5 px-4 max-w-xs text-slate-400 text-[11px] italic">
+                              <td className="py-3.5 px-4 max-w-xs text-slate-500 text-[11px] italic">
                                 {item.recommendation}
                               </td>
 
@@ -985,10 +985,10 @@ export const AuditTab: React.FC<AuditTabProps> = ({
                                   {item.student && (
                                     <button
                                       onClick={() => onSelectStudentDetail(item.student!)}
-                                      className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                                      className="p-1.5 bg-slate-100 hover:bg-slate-700 text-slate-700 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                                       title="Ver Ficha do Aluno"
                                     >
-                                      <Eye className="w-4 h-4 text-slate-300" />
+                                      <Eye className="w-4 h-4 text-slate-700" />
                                     </button>
                                   )}
 
@@ -1013,7 +1013,7 @@ export const AuditTab: React.FC<AuditTabProps> = ({
                                           handleConfirmItem(targetItem.id, item.type, (targetItem as any).schoolName);
                                         }
                                       }}
-                                      className="p-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                                      className="p-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 border border-emerald-500/20 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                                       title="Marcar como Auditado / Confirmado"
                                     >
                                       <CheckCircle2 className="w-4 h-4" />
@@ -1032,7 +1032,7 @@ export const AuditTab: React.FC<AuditTabProps> = ({
                                         });
                                       }
                                     }}
-                                    className="p-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                                    className="p-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-700 border border-red-500/20 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                                     title="Excluir Registro Inconsistente"
                                   >
                                     <Trash2 className="w-4 h-4" />
@@ -1050,10 +1050,10 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             })}
           </div>
         ) : (
-          <div className="p-10 text-center space-y-3 bg-slate-950/50 rounded-xl border border-slate-800">
-            <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
-            <h4 className="text-sm font-bold text-slate-200">Nenhum Alerta Encontrado com os Filtros Atuais</h4>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto">
+          <div className="p-10 text-center space-y-3 bg-slate-50 rounded-xl border border-slate-200">
+            <CheckCircle2 className="w-10 h-10 text-emerald-700 mx-auto" />
+            <h4 className="text-sm font-bold text-slate-800">Nenhum Alerta Encontrado com os Filtros Atuais</h4>
+            <p className="text-xs text-slate-500 max-w-sm mx-auto">
               Todos os registros correspondem aos critérios selecionados ou não possuem inconsistências registradas neste módulo.
             </p>
           </div>
@@ -1062,25 +1062,25 @@ export const AuditTab: React.FC<AuditTabProps> = ({
 
       {/* Inline Delete Confirmation Modal */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
-            <div className="flex items-center space-x-3 text-red-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-50/80 backdrop-blur-xs">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-5 shadow-xs space-y-4">
+            <div className="flex items-center space-x-3 text-red-700">
               <div className="p-2 bg-red-500/10 rounded-xl border border-red-500/20">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-100">Confirmar Remoção de Registro</h4>
-                <p className="text-xs text-slate-400">Esta ação atualizará a base local da escola selecionada.</p>
+                <h4 className="text-sm font-bold text-slate-900">Confirmar Remoção de Registro</h4>
+                <p className="text-xs text-slate-500">Esta ação atualizará a base local da escola selecionada.</p>
               </div>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Deseja realmente remover o registro de <strong className="text-white">{deleteTarget.title}</strong>?
+            <p className="text-xs text-slate-700 leading-relaxed">
+              Deseja realmente remover o registro de <strong className="text-slate-900">{deleteTarget.title}</strong>?
             </p>
             <div className="flex justify-end space-x-2 pt-2">
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold cursor-pointer"
+                className="px-4 py-2 bg-slate-100 hover:bg-slate-700 text-slate-800 rounded-xl text-xs font-bold cursor-pointer"
               >
                 Cancelar
               </button>

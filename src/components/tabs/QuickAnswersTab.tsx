@@ -1433,7 +1433,7 @@ ${integralStudents.map((s, i) => `${i + 1}. ${integralCtx.isMultiSchool ? `[${s.
       </div>
 
       {/* Exportar Relatório Atual em PDF + Personalização de Cabeçalho e Rodapé da Escola */}
-      <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 border border-slate-700/80 rounded-2xl p-5 text-white shadow-lg space-y-4">
+      <div className="bg-[#0B192C] border border-slate-700/80 rounded-2xl p-5 text-white shadow-xs space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
@@ -1495,7 +1495,7 @@ ${integralStudents.map((s, i) => `${i + 1}. ${integralCtx.isMultiSchool ? `[${s.
           <button
             type="button"
             onClick={handleExportCurrentReportPDF}
-            className="sm:self-end flex items-center justify-center space-x-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-extrabold transition shadow-md cursor-pointer shrink-0"
+            className="sm:self-end flex items-center justify-center space-x-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-extrabold transition shadow-xs cursor-pointer shrink-0"
           >
             <FileText className="w-4 h-4" />
             <span>Exportar Relatório Atual em PDF</span>
@@ -1652,7 +1652,7 @@ ${integralStudents.map((s, i) => `${i + 1}. ${integralCtx.isMultiSchool ? `[${s.
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         
         {/* Card 1: AEE / Inclusão */}
-        <div className="bg-white border border-purple-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow">
+        <div className="bg-white border border-purple-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-xs transition-shadow">
           <div>
             <div className="flex items-center justify-between border-b border-purple-100 pb-3">
               <div className="flex items-center space-x-2">
@@ -1708,7 +1708,7 @@ ${integralStudents.map((s, i) => `${i + 1}. ${integralCtx.isMultiSchool ? `[${s.
         </div>
 
         {/* Card 2: Transporte Escolar */}
-        <div className="bg-white border border-amber-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow">
+        <div className="bg-white border border-amber-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-xs transition-shadow">
           <div>
             <div className="flex items-center justify-between border-b border-amber-100 pb-3">
               <div className="flex items-center space-x-2">
@@ -1764,7 +1764,7 @@ ${integralStudents.map((s, i) => `${i + 1}. ${integralCtx.isMultiSchool ? `[${s.
         </div>
 
         {/* Card 3: SAEB Accessibility */}
-        <div className="bg-white border border-indigo-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow">
+        <div className="bg-white border border-indigo-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-xs transition-shadow">
           <div>
             <div className="flex items-center justify-between border-b border-indigo-100 pb-3">
               <div className="flex items-center space-x-2">
@@ -1820,7 +1820,7 @@ ${integralStudents.map((s, i) => `${i + 1}. ${integralCtx.isMultiSchool ? `[${s.
         </div>
 
         {/* Card 4: Teacher Staff Roster */}
-        <div className="bg-white border border-emerald-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow">
+        <div className="bg-white border border-emerald-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-xs transition-shadow">
           <div>
             <div className="flex items-center justify-between border-b border-emerald-100 pb-3">
               <div className="flex items-center space-x-2">
@@ -1902,7 +1902,7 @@ ${integralStudents.map((s, i) => `${i + 1}. ${integralCtx.isMultiSchool ? `[${s.
         </div>
 
         {/* Card 5: Gender Demographics */}
-        <div className="bg-white border border-sky-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow">
+        <div className="bg-white border border-sky-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-xs transition-shadow">
           <div>
             <div className="flex items-center justify-between border-b border-sky-100 pb-3">
               <div className="flex items-center space-x-2">
@@ -1958,7 +1958,7 @@ ${integralStudents.map((s, i) => `${i + 1}. ${integralCtx.isMultiSchool ? `[${s.
         </div>
 
         {/* Card 6: Residence Zone */}
-        <div className="bg-white border border-teal-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow">
+        <div className="bg-white border border-teal-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-xs transition-shadow">
           <div>
             <div className="flex items-center justify-between border-b border-teal-100 pb-3">
               <div className="flex items-center space-x-2">
@@ -2014,7 +2014,7 @@ ${integralStudents.map((s, i) => `${i + 1}. ${integralCtx.isMultiSchool ? `[${s.
         </div>
 
         {/* Card 7: Full-Time / Tempo Integral (35h+) */}
-        <div className="bg-white border border-emerald-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow">
+        <div className="bg-white border border-emerald-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-xs transition-shadow">
           <div>
             <div className="flex items-center justify-between border-b border-emerald-100 pb-3">
               <div className="flex items-center space-x-2">

@@ -583,7 +583,7 @@ export const CensoSchoolsManagerModal: React.FC<CensoSchoolsManagerModalProps> =
       <div className="bg-white rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150 my-auto">
         
         {/* Header */}
-        <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white flex items-center justify-between shrink-0 border-b border-slate-800">
+        <div className="p-4 sm:p-5 bg-[#0B192C] text-white flex items-center justify-between shrink-0 border-b border-slate-800">
           <div className="flex items-center space-x-3">
             <div className="p-2.5 bg-blue-600/30 rounded-xl border border-blue-500/40 text-blue-400">
               <Building2 className="w-6 h-6" />

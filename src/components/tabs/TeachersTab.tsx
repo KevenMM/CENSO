@@ -1506,7 +1506,7 @@ export const TeachersTab: React.FC<TeachersTabProps> = ({
     <div className="space-y-5">
 
       {/* CRITÉRIO DE VISUALIZAÇÃO E RELATÓRIOS BAR (236 POR ESCOLA vs 206 CPF ÚNICO) */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-2xl p-4 shadow-md border border-slate-700/80 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <div className="bg-[#0B192C] text-white rounded-2xl p-4 shadow-xs border border-slate-700/80 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
             <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black uppercase tracking-wider">
@@ -1539,7 +1539,7 @@ export const TeachersTab: React.FC<TeachersTabProps> = ({
             onClick={() => setListingMode('por_escola')}
             className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all flex items-center space-x-2 cursor-pointer border ${
               listingMode === 'por_escola'
-                ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-lg shadow-emerald-950/50'
+                ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-xs shadow-emerald-950/50'
                 : 'bg-slate-800/90 text-slate-200 border-slate-600 hover:bg-slate-700'
             }`}
           >
@@ -1557,7 +1557,7 @@ export const TeachersTab: React.FC<TeachersTabProps> = ({
             onClick={() => setListingMode('cpf_unico')}
             className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all flex items-center space-x-2 cursor-pointer border ${
               listingMode === 'cpf_unico'
-                ? 'bg-sky-400 text-slate-950 border-sky-300 shadow-lg shadow-sky-950/50'
+                ? 'bg-sky-400 text-slate-950 border-sky-300 shadow-xs shadow-sky-950/50'
                 : 'bg-slate-800/90 text-slate-200 border-slate-600 hover:bg-slate-700'
             }`}
           >
@@ -1576,7 +1576,7 @@ export const TeachersTab: React.FC<TeachersTabProps> = ({
               onClick={() => setListingMode('compartilhados')}
               className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all flex items-center space-x-2 cursor-pointer border ${
                 listingMode === 'compartilhados'
-                  ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-lg shadow-amber-950/50'
+                  ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-xs shadow-amber-950/50'
                   : 'bg-slate-800/90 text-amber-200 border-amber-500/40 hover:bg-slate-700'
               }`}
               title="Ver apenas os profissionais que trabalham em 2 ou mais escolas da rede"
@@ -2050,7 +2050,7 @@ export const TeachersTab: React.FC<TeachersTabProps> = ({
 
             <button
               onClick={() => setShowReportModal(true)}
-              className="flex-1 sm:flex-none flex items-center justify-center space-x-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer border border-blue-500"
+              className="flex-1 sm:flex-none flex items-center justify-center space-x-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer border border-blue-500"
             >
               <Briefcase className="w-4 h-4 text-blue-200" />
               <span>Gerar Relatório de Profissionais ({sortedProfList.length})</span>
@@ -2066,7 +2066,7 @@ export const TeachersTab: React.FC<TeachersTabProps> = ({
               </button>
 
               {showExportMenu && (
-                <div className="absolute right-0 mt-2 w-72 bg-white border border-slate-200 rounded-xl shadow-xl z-30 py-1.5 text-xs space-y-0.5">
+                <div className="absolute right-0 mt-2 w-72 bg-white border border-slate-200 rounded-xl shadow-xs z-30 py-1.5 text-xs space-y-0.5">
                   <div className="px-3 py-1.5 bg-slate-100 text-[10px] font-extrabold text-slate-600 uppercase tracking-wider border-b border-slate-200">
                     Modo Ativo: {modeLabelSuffix} ({sortedProfList.length})
                   </div>
@@ -2715,7 +2715,7 @@ export const TeachersTab: React.FC<TeachersTabProps> = ({
       {/* FICHA INDIVIDUAL DO PROFISSIONAL MODAL */}
       {selectedProfessional && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 my-8">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs w-full max-w-3xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 my-8">
             
             {/* Modal Header */}
             <div className="bg-slate-900 text-white p-5 flex items-start justify-between">
@@ -2922,7 +2922,7 @@ export const TeachersTab: React.FC<TeachersTabProps> = ({
       {/* UNCLASSIFIED PROFESSIONALS MODAL */}
       {showUnclassifiedModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[85vh] animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white rounded-2xl max-w-2xl w-full shadow-xs border border-slate-200 overflow-hidden flex flex-col max-h-[85vh] animate-in fade-in zoom-in-95 duration-150">
             
             {/* Header */}
             <div className="bg-amber-600 text-white p-4 flex items-center justify-between shrink-0">

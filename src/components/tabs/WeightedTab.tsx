@@ -504,7 +504,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
     <div className="space-y-6">
       
       {/* Header Banner & Rule Explanation */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-md text-slate-100">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs text-slate-900">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center space-x-3">
@@ -512,36 +512,36 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                 <Calculator className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-lg font-extrabold text-white flex flex-wrap items-center gap-2">
+                <h2 className="text-lg font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
                   <span>Matrículas Ponderadas & Projeção FUNDEB</span>
                   <span className="px-2.5 py-0.5 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-full text-2xs font-semibold uppercase tracking-wider">
                     Lei 14.113/2020
                   </span>
                   <span className={`px-2.5 py-0.5 rounded-full text-2xs font-bold border ${
                     activeCategorization.isHistoricalPreloaded
-                      ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
-                      : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                      ? 'bg-amber-500/20 text-amber-800 border-amber-500/30'
+                      : 'bg-emerald-500/20 text-emerald-800 border-emerald-500/30'
                   }`}>
                     {activeCategorization.isHistoricalPreloaded
                       ? 'Base Histórica Estimada (sem arquivos no ano)'
                       : `Dados Reais: ${schoolName} (${categorization.totalPhysicalStudents} alunos)`}
                   </span>
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-500">
                   Cálculo oficial de coeficientes de distribuição do FUNDEB para a rede / escola
                 </p>
               </div>
             </div>
 
             {/* Rule Callout */}
-            <div className="mt-3 bg-slate-800/80 border border-slate-700/60 rounded-xl p-3 flex items-start space-x-3 text-xs text-slate-300">
+            <div className="mt-3 bg-slate-100/80 border border-slate-200 rounded-xl p-3 flex items-start space-x-3 text-xs text-slate-700">
               <Info className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
               <div>
-                <strong className="text-blue-300 font-bold">Regra de Transição Financeira do Censo:</strong>
+                <strong className="text-blue-700 font-bold">Regra de Transição Financeira do Censo:</strong>
                 <span className="ml-1">
                   As matrículas apuradas no <strong>Censo Escolar {year}</strong> servem como parâmetro de cálculo exato para a apuração das matrículas ponderadas que definirão os repasses financeiros do FUNDEB durante todo o <strong>Ano Financeiro de {financialYear}</strong>.
                   {categorization.exclusiveComplementarCount > 0 && (
-                    <span className="ml-1 text-amber-300">
+                    <span className="ml-1 text-amber-800">
                       ({categorization.exclusiveComplementarCount} aluno(s) exclusivo(s) de Atividade Complementar sem matrícula curricular não entram no peso regular de Anos Iniciais).
                     </span>
                   )}
@@ -562,7 +562,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                 setIncludeVaar(true);
                 setVaarValue(presetForYear.vaar);
               }}
-              className="px-3.5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border border-emerald-400/40 rounded-xl text-xs font-extrabold transition-all flex items-center space-x-2 cursor-pointer shadow-md"
+              className="px-3.5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white border border-emerald-400/40 rounded-xl text-xs font-extrabold transition-all flex items-center space-x-2 cursor-pointer shadow-xs"
             >
               <Sparkles className="w-4 h-4 text-yellow-300" />
               <span>Parâmetros Oficiais ({financialYear})</span>
@@ -570,7 +570,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
 
             <button
               onClick={() => setShowCustomFactorsModal(!showCustomFactorsModal)}
-              className="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 cursor-pointer"
+              className="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-700 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 cursor-pointer"
             >
               <Settings2 className="w-4 h-4 text-blue-400" />
               <span>Ajustar Fatores ({DEFAULT_CATEGORIES.length})</span>
@@ -578,7 +578,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
 
             <button
               onClick={handleExportPDF}
-              className="px-3.5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer shadow-md"
+              className="px-3.5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer shadow-xs"
             >
               <FileText className="w-4 h-4" />
               <span>PDF</span>
@@ -586,7 +586,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
 
             <button
               onClick={handleExportXLSX}
-              className="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer shadow-md"
+              className="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer shadow-xs"
             >
               <FileSpreadsheet className="w-4 h-4" />
               <span>Excel</span>
@@ -594,7 +594,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
 
             <button
               onClick={handlePrint}
-              className="px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer shadow-md"
+              className="px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer shadow-xs"
             >
               <Printer className="w-4 h-4" />
               <span>Imprimir</span>
@@ -603,18 +603,18 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
         </div>
 
         {/* VAAF Configuration & Complementação União (VAAT/VAAR) Bar */}
-        <div className="mt-5 pt-4 border-t border-slate-800/80 space-y-4">
+        <div className="mt-5 pt-4 border-t border-slate-200/80 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             
             <div>
-              <label className="block text-2xs font-bold uppercase text-slate-400 mb-1 flex items-center justify-between">
+              <label className="block text-2xs font-bold uppercase text-slate-500 mb-1 flex items-center justify-between">
                 <span>Ano Financeiro do Repasse</span>
-                <span className="text-2xs text-emerald-400 font-semibold">{currentFinData.status}</span>
+                <span className="text-2xs text-emerald-700 font-semibold">{currentFinData.status}</span>
               </label>
               <select
                 value={selectedFinYear}
                 onChange={(e) => handleSelectFinancialYear(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-800 border border-blue-500/60 text-white rounded-xl text-xs font-extrabold focus:outline-none focus:border-blue-400 cursor-pointer shadow-xs"
+                className="w-full px-3 py-2 bg-white border border-blue-500/60 text-slate-900 rounded-xl text-xs font-extrabold focus:outline-none focus:border-blue-400 cursor-pointer shadow-xs"
               >
                 {Object.entries(FINANCIAL_YEAR_PRESETS).map(([yr, preset]) => (
                   <option key={yr} value={yr}>
@@ -625,13 +625,13 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
             </div>
 
             <div>
-              <label className="block text-2xs font-bold uppercase text-slate-400 mb-1">
+              <label className="block text-2xs font-bold uppercase text-slate-500 mb-1">
                 Portaria Interministerial / Benchmark
               </label>
               <select
                 value={selectedPresetKey}
                 onChange={(e) => handleSelectPreset(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-800 border border-slate-700 text-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-blue-500"
+                className="w-full px-3 py-2 bg-slate-100 border border-slate-200 text-slate-800 rounded-xl text-xs font-semibold focus:outline-none focus:border-blue-500"
               >
                 {Object.entries(FINANCIAL_YEAR_PRESETS).map(([k, v]) => (
                   <option key={k} value={k}>{v.label}</option>
@@ -640,12 +640,12 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
             </div>
 
             <div>
-              <label className="block text-2xs font-bold uppercase text-blue-300 mb-1 flex items-center justify-between">
+              <label className="block text-2xs font-bold uppercase text-blue-700 mb-1 flex items-center justify-between">
                 <span>1. VAAF Base por Aluno (R$)</span>
-                <span className="text-2xs text-slate-400 font-normal">Piso MEC</span>
+                <span className="text-2xs text-slate-500 font-normal">Piso MEC</span>
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-2.5 text-xs text-slate-400 font-bold">R$</span>
+                <span className="absolute left-3 top-2.5 text-xs text-slate-500 font-bold">R$</span>
                 <input
                   type="number"
                   step="10"
@@ -654,21 +654,21 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                     setCustomVaaf(parseFloat(e.target.value) || 0);
                     setSelectedPresetKey('custom');
                   }}
-                  className="w-full pl-9 pr-3 py-2 bg-slate-800 border border-blue-500/50 text-white font-extrabold text-sm rounded-xl focus:outline-none focus:border-blue-400"
+                  className="w-full pl-9 pr-3 py-2 bg-white border border-blue-500/50 text-slate-900 font-extrabold text-sm rounded-xl focus:outline-none focus:border-blue-400"
                 />
               </div>
             </div>
 
             <div className="bg-emerald-950/50 border border-emerald-500/40 rounded-xl p-2.5 text-xs text-emerald-200 flex flex-col justify-between">
               <div>
-                <p className="text-2xs uppercase text-emerald-400 font-bold">Valor Efetivo Total / Aluno Ponderado</p>
-                <p className="font-black text-white text-base mt-0.5">{formatBRL(effectiveVaafTotal)} <span className="text-2xs font-normal text-emerald-300">/ aluno</span></p>
+                <p className="text-2xs uppercase text-emerald-700 font-bold">Valor Efetivo Total / Aluno Ponderado</p>
+                <p className="font-black text-slate-900 text-base mt-0.5">{formatBRL(effectiveVaafTotal)} <span className="text-2xs font-normal text-emerald-800">/ aluno</span></p>
               </div>
               <button
                 onClick={() => setShowVaafGuide(!showVaafGuide)}
-                className="mt-1 text-2xs text-emerald-300 hover:text-white underline font-semibold flex items-center gap-1 cursor-pointer"
+                className="mt-1 text-2xs text-emerald-800 hover:text-emerald-900 underline font-semibold flex items-center gap-1 cursor-pointer"
               >
-                <HelpCircle className="w-3 h-3 text-emerald-400" />
+                <HelpCircle className="w-3 h-3 text-emerald-700" />
                 <span>Como consultar o valor exato no BB/SIOPE?</span>
               </button>
             </div>
@@ -676,69 +676,69 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
           </div>
 
           {/* Complementações da União (VAAT + VAAR) */}
-          <div className="bg-slate-800/70 border border-slate-700/80 rounded-xl p-3.5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 grid grid-cols-1 md:grid-cols-2 gap-4">
             
             {/* VAAT Toggle & Input */}
-            <div className="flex items-center justify-between space-x-3 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+            <div className="flex items-center justify-between space-x-3 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
               <div className="flex items-center space-x-2.5 min-w-0">
                 <input
                   type="checkbox"
                   id="includeVaat"
                   checked={includeVaat}
                   onChange={(e) => setIncludeVaat(e.target.checked)}
-                  className="w-4 h-4 text-emerald-600 bg-slate-800 border-slate-700 rounded focus:ring-emerald-500 shrink-0 cursor-pointer"
+                  className="w-4 h-4 text-emerald-600 bg-slate-100 border-slate-200 rounded focus:ring-emerald-500 shrink-0 cursor-pointer"
                 />
                 <label htmlFor="includeVaat" className="cursor-pointer min-w-0">
-                  <p className="text-xs font-bold text-slate-200 flex items-center gap-1.5 truncate">
+                  <p className="text-xs font-bold text-slate-800 flex items-center gap-1.5 truncate">
                     <span>2. Complementação VAAT (União)</span>
-                    <span className="text-2xs bg-emerald-900/60 text-emerald-300 px-1.5 py-0.2 rounded border border-emerald-700/50">Habilitado</span>
+                    <span className="text-2xs bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded border border-emerald-200">Habilitado</span>
                   </p>
-                  <p className="text-2xs text-slate-400 truncate">Valor Aluno Ano Total para municípios vulneráveis</p>
+                  <p className="text-2xs text-slate-500 truncate">Valor Aluno Ano Total para municípios vulneráveis</p>
                 </label>
               </div>
 
               {includeVaat && (
                 <div className="relative shrink-0 w-28">
-                  <span className="absolute left-2 top-1.5 text-2xs text-slate-400 font-bold">R$</span>
+                  <span className="absolute left-2 top-1.5 text-2xs text-slate-500 font-bold">R$</span>
                   <input
                     type="number"
                     step="50"
                     value={vaatValue}
                     onChange={(e) => setVaatValue(parseFloat(e.target.value) || 0)}
-                    className="w-full pl-7 pr-2 py-1 bg-slate-800 border border-emerald-500/50 text-emerald-300 font-extrabold text-xs rounded-lg focus:outline-none"
+                    className="w-full pl-7 pr-2 py-1 bg-slate-100 border border-emerald-500/50 text-emerald-800 font-extrabold text-xs rounded-lg focus:outline-none"
                   />
                 </div>
               )}
             </div>
 
             {/* VAAR Toggle & Input */}
-            <div className="flex items-center justify-between space-x-3 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+            <div className="flex items-center justify-between space-x-3 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
               <div className="flex items-center space-x-2.5 min-w-0">
                 <input
                   type="checkbox"
                   id="includeVaar"
                   checked={includeVaar}
                   onChange={(e) => setIncludeVaar(e.target.checked)}
-                  className="w-4 h-4 text-purple-600 bg-slate-800 border-slate-700 rounded focus:ring-purple-500 shrink-0 cursor-pointer"
+                  className="w-4 h-4 text-purple-600 bg-slate-100 border-slate-200 rounded focus:ring-purple-500 shrink-0 cursor-pointer"
                 />
                 <label htmlFor="includeVaar" className="cursor-pointer min-w-0">
-                  <p className="text-xs font-bold text-slate-200 flex items-center gap-1.5 truncate">
+                  <p className="text-xs font-bold text-slate-800 flex items-center gap-1.5 truncate">
                     <span>3. Complementação VAAR (Resultados)</span>
                     <span className="text-2xs bg-purple-900/60 text-purple-300 px-1.5 py-0.2 rounded border border-purple-700/50">Criança Alfabetizada</span>
                   </p>
-                  <p className="text-2xs text-slate-400 truncate">Prêmio por metas de aprendizagem e IDEB</p>
+                  <p className="text-2xs text-slate-500 truncate">Prêmio por metas de aprendizagem e IDEB</p>
                 </label>
               </div>
 
               {includeVaar && (
                 <div className="relative shrink-0 w-28">
-                  <span className="absolute left-2 top-1.5 text-2xs text-slate-400 font-bold">R$</span>
+                  <span className="absolute left-2 top-1.5 text-2xs text-slate-500 font-bold">R$</span>
                   <input
                     type="number"
                     step="10"
                     value={vaarValue}
                     onChange={(e) => setVaarValue(parseFloat(e.target.value) || 0)}
-                    className="w-full pl-7 pr-2 py-1 bg-slate-800 border border-purple-500/50 text-purple-300 font-extrabold text-xs rounded-lg focus:outline-none"
+                    className="w-full pl-7 pr-2 py-1 bg-slate-100 border border-purple-500/50 text-purple-300 font-extrabold text-xs rounded-lg focus:outline-none"
                   />
                 </div>
               )}
@@ -749,39 +749,39 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
 
         {/* Expandable VAAF Verification Guide */}
         {showVaafGuide && (
-          <div className="mt-4 pt-4 border-t border-slate-800 bg-slate-800/60 rounded-xl p-4 text-xs text-slate-300 space-y-3 animate-fadeIn">
+          <div className="mt-4 pt-4 border-t border-slate-200 bg-slate-100/60 rounded-xl p-4 text-xs text-slate-700 space-y-3 animate-fadeIn">
             <div className="flex items-center justify-between">
-              <h4 className="font-bold text-white flex items-center gap-2">
+              <h4 className="font-bold text-slate-900 flex items-center gap-2">
                 <Info className="w-4 h-4 text-blue-400" />
                 <span>Como consultar o VAAF Exato do seu Município</span>
               </h4>
-              <button onClick={() => setShowVaafGuide(false)} className="text-2xs text-slate-400 hover:text-white">
+              <button onClick={() => setShowVaafGuide(false)} className="text-2xs text-slate-500 hover:text-white">
                 Fechar
               </button>
             </div>
 
-            <p className="text-slate-300">
+            <p className="text-slate-700">
               O <strong>VAAF (Valor Aluno Ano FUNDEB)</strong> exibido por padrão na aba é o <strong>VAAF-MIN (Piso Mínimo Nacional)</strong> definido pela Portaria Interministerial MEC/MF do ano. No entanto, o valor exato recebido pelo seu município depende se o município recebe complementação da União ou se possui receita própria do Fundo Estadual:
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-700">
-                <p className="font-bold text-blue-300 text-2xs uppercase">1. Portarias Interministeriais MEC/MF</p>
-                <p className="text-2xs text-slate-400 mt-1">
+              <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <p className="font-bold text-blue-700 text-2xs uppercase">1. Portarias Interministeriais MEC/MF</p>
+                <p className="text-2xs text-slate-500 mt-1">
                   Publicadas anualmente no Diário Oficial e atualizadas a cada quadrimestre no portal do FNDE com a estimativa das receitas e do VAAF-MIN oficial.
                 </p>
               </div>
 
-              <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-700">
-                <p className="font-bold text-emerald-300 text-2xs uppercase">2. Extrato do Banco do Brasil (FUNDEB)</p>
-                <p className="text-2xs text-slate-400 mt-1">
+              <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <p className="font-bold text-emerald-800 text-2xs uppercase">2. Extrato do Banco do Brasil (FUNDEB)</p>
+                <p className="text-2xs text-slate-500 mt-1">
                   Acesse <em>consultas.siabe.bb.com.br</em> &gt; Governo &gt; Repasses de Recursos &gt; FUNDEB e insira o município para ver os depósitos reais das cotas.
                 </p>
               </div>
 
-              <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-700">
+              <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                 <p className="font-bold text-purple-300 text-2xs uppercase">3. Sistema SIOPE (FNDE/MEC)</p>
-                <p className="text-2xs text-slate-400 mt-1">
+                <p className="text-2xs text-slate-500 mt-1">
                   O SIOPE consolida a planilha orçamentária do município e o VAAF Efetivo do Estado, permitindo digitar o valor exato no campo editável.
                 </p>
               </div>
@@ -831,32 +831,32 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
         </div>
 
         {/* Previsão Anual do FUNDEB */}
-        <div className="bg-gradient-to-br from-emerald-900 to-slate-900 border border-emerald-800 rounded-2xl p-4 text-white shadow-md relative overflow-hidden col-span-1 sm:col-span-2 lg:col-span-2">
+        <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-emerald-950 shadow-xs relative overflow-hidden col-span-1 sm:col-span-2 lg:col-span-2">
           <div className="flex items-center justify-between">
-            <span className="text-2xs font-bold uppercase text-emerald-300 tracking-wider flex items-center gap-1">
+            <span className="text-2xs font-bold uppercase text-emerald-800 tracking-wider flex items-center gap-1">
               <DollarSign className="w-3.5 h-3.5" />
               <span>Receita Estimada FUNDEB ({financialYear})</span>
             </span>
-            <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-md text-2xs font-bold">
+            <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-800 border border-emerald-500/30 rounded-md text-2xs font-bold">
               Anual Bruto
             </span>
           </div>
           <div className="mt-2">
-            <p className="text-3xl font-black text-emerald-400 tracking-tight">
+            <p className="text-3xl font-black text-emerald-700 tracking-tight">
               {formatBRL(calculations.totalRevenueAnnual)}
             </p>
-            <p className="text-xs text-slate-300 mt-1 flex items-center gap-2">
-              <span>Previsão Mensal: <strong className="text-white">{formatBRL(calculations.totalRevenueMonthly)}</strong> /mês</span>
+            <p className="text-xs text-slate-700 mt-1 flex items-center gap-2">
+              <span>Previsão Mensal: <strong className="text-emerald-950">{formatBRL(calculations.totalRevenueMonthly)}</strong> /mês</span>
             </p>
           </div>
-          <div className="mt-3 pt-2 border-t border-emerald-800/80 grid grid-cols-3 gap-2 text-2xs text-emerald-200 font-medium">
+          <div className="mt-3 pt-2 border-t border-emerald-200/80 grid grid-cols-3 gap-2 text-2xs text-emerald-200 font-medium">
             <div>
               <span>VAAF Base: </span>
-              <strong className="text-white font-bold">{formatBRL(calculations.vaafPortionAnnual)}</strong>
+              <strong className="text-emerald-950 font-bold">{formatBRL(calculations.vaafPortionAnnual)}</strong>
             </div>
             <div>
               <span>VAAT União: </span>
-              <strong className="text-emerald-300 font-bold">{formatBRL(calculations.vaatPortionAnnual)}</strong>
+              <strong className="text-emerald-800 font-bold">{formatBRL(calculations.vaatPortionAnnual)}</strong>
             </div>
             <div>
               <span>VAAR Result.: </span>
@@ -886,11 +886,11 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
 
       {/* Custom Factors Modal / Collapsible Section */}
       {showCustomFactorsModal && (
-        <div className="bg-slate-900 border border-blue-500/40 rounded-2xl p-5 shadow-xl text-slate-200 animate-fadeIn">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="bg-white border border-blue-500/40 rounded-2xl p-5 shadow-xs text-slate-800 animate-fadeIn">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-200">
             <div className="flex items-center space-x-2">
               <Settings2 className="w-5 h-5 text-blue-400" />
-              <h3 className="text-sm font-bold text-white">Configuração dos Fatores de Ponderação de Matrícula</h3>
+              <h3 className="text-sm font-bold text-slate-900">Configuração dos Fatores de Ponderação de Matrícula</h3>
             </div>
             <button
               onClick={() => {
@@ -904,16 +904,16 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
             </button>
           </div>
 
-          <p className="text-xs text-slate-400 mt-2 mb-4">
+          <p className="text-xs text-slate-500 mt-2 mb-4">
             Abaixo estão os fatores de ponderação estabelecidos no Decreto de Ponderações do FUNDEB. Você pode alterar os valores temporariamente para simular novos decretos ou acordos federativos locais.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {DEFAULT_CATEGORIES.map((cat) => (
-              <div key={cat.id} className="bg-slate-800/90 border border-slate-700/80 rounded-xl p-3 flex items-center justify-between space-x-3">
+              <div key={cat.id} className="bg-slate-100/90 border border-slate-200 rounded-xl p-3 flex items-center justify-between space-x-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-bold text-slate-200 truncate">{cat.etapa}</p>
-                  <p className="text-2xs text-slate-400 truncate">{cat.modalidade} ({cat.jornada})</p>
+                  <p className="text-xs font-bold text-slate-800 truncate">{cat.etapa}</p>
+                  <p className="text-2xs text-slate-500 truncate">{cat.modalidade} ({cat.jornada})</p>
                 </div>
                 <input
                   type="number"
@@ -925,13 +925,13 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                     const val = parseFloat(e.target.value) || 1.0;
                     setCustomFactors(prev => ({ ...prev, [cat.id]: val }));
                   }}
-                  className="w-16 px-2 py-1 bg-slate-900 border border-blue-500/50 rounded-lg text-center font-bold text-xs text-blue-300 focus:outline-none focus:border-blue-400 shrink-0"
+                  className="w-16 px-2 py-1 bg-white border border-blue-500/50 rounded-lg text-center font-bold text-xs text-blue-700 focus:outline-none focus:border-blue-400 shrink-0"
                 />
               </div>
             ))}
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-800 text-right">
+          <div className="mt-4 pt-3 border-t border-slate-200 text-right">
             <button
               onClick={() => setShowCustomFactorsModal(false)}
               className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold cursor-pointer"
@@ -943,22 +943,22 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
       )}
 
       {/* Interactive Simulator: Optimizing FUNDEB Revenues */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-indigo-800/80 rounded-2xl p-6 text-white shadow-lg">
+      <div className="bg-white border border-indigo-800/80 rounded-2xl p-6 text-white shadow-xs">
         <div className="flex items-center justify-between cursor-pointer" onClick={() => setShowSimulator(!showSimulator)}>
           <div className="flex items-center space-x-3">
             <div className="p-2 bg-purple-500/20 border border-purple-500/40 rounded-xl text-purple-300 shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-white flex items-center gap-2">
+              <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
                 Simulador de Otimização da Arrecadação do FUNDEB
               </h3>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-slate-700">
                 Calcule o ganho de repasses ao converter turmas para Tempo Integral ou vincular alunos laudados ao AEE
               </p>
             </div>
           </div>
-          <button className="text-slate-400 hover:text-white p-1">
+          <button className="text-slate-500 hover:text-slate-900 p-1">
             {showSimulator ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
           </button>
         </div>
@@ -968,7 +968,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               
               {/* Simulator Input 1: Integral Conversion */}
-              <div className="bg-slate-900/80 border border-indigo-800/60 rounded-xl p-4 space-y-3">
+              <div className="bg-slate-50 border border-indigo-800/60 rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-indigo-400" />
@@ -978,7 +978,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                     +{simulIntegralConv} alunos
                   </span>
                 </div>
-                <p className="text-2xs text-slate-400">
+                <p className="text-2xs text-slate-500">
                   Quantos alunos em jornada parcial serão migrados para jornada integral (7h+)?
                 </p>
                 <input
@@ -991,14 +991,14 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                   className="w-full accent-indigo-500 cursor-pointer"
                 />
                 <div className="text-right">
-                  <span className="text-xs font-bold text-emerald-400">
-                    +{formatBRL(simulationResults.extraMoneyFromIntegral)} <span className="text-2xs text-slate-400 font-normal">/ano</span>
+                  <span className="text-xs font-bold text-emerald-700">
+                    +{formatBRL(simulationResults.extraMoneyFromIntegral)} <span className="text-2xs text-slate-500 font-normal">/ano</span>
                   </span>
                 </div>
               </div>
 
               {/* Simulator Input 2: AEE Linkage for unlinked EE */}
-              <div className="bg-slate-900/80 border border-indigo-800/60 rounded-xl p-4 space-y-3">
+              <div className="bg-slate-50 border border-indigo-800/60 rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-purple-300 flex items-center gap-1.5">
                     <HeartHandshake className="w-4 h-4 text-purple-400" />
@@ -1008,7 +1008,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                     +{simulAeeAdd} alunos
                   </span>
                 </div>
-                <p className="text-2xs text-slate-400">
+                <p className="text-2xs text-slate-500">
                   Alunos com deficiência/TEA a serem cadastrados em turma de AEE ({categorization.studentsEESemAEE} pendentes no censo).
                 </p>
                 <input
@@ -1029,16 +1029,16 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                       Preencher os {categorization.studentsEESemAEE} sem AEE
                     </button>
                   )}
-                  <span className="text-xs font-bold text-emerald-400 ml-auto">
-                    +{formatBRL(simulationResults.extraMoneyFromAee)} <span className="text-2xs text-slate-400 font-normal">/ano</span>
+                  <span className="text-xs font-bold text-emerald-700 ml-auto">
+                    +{formatBRL(simulationResults.extraMoneyFromAee)} <span className="text-2xs text-slate-500 font-normal">/ano</span>
                   </span>
                 </div>
               </div>
 
               {/* Simulator Input 3: New Creche Integral slots */}
-              <div className="bg-slate-900/80 border border-indigo-800/60 rounded-xl p-4 space-y-3">
+              <div className="bg-slate-50 border border-indigo-800/60 rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-blue-300 flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-blue-700 flex items-center gap-1.5">
                     <Award className="w-4 h-4 text-blue-400" />
                     <span>Novas Vagas de Creche (Integral)</span>
                   </span>
@@ -1046,7 +1046,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                     +{simulNewCreche} vagas
                   </span>
                 </div>
-                <p className="text-2xs text-slate-400">
+                <p className="text-2xs text-slate-500">
                   Novas matrículas abertas para Creche Integral em novas salas ou anexos.
                 </p>
                 <input
@@ -1059,8 +1059,8 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                   className="w-full accent-blue-500 cursor-pointer"
                 />
                 <div className="text-right">
-                  <span className="text-xs font-bold text-emerald-400">
-                    +{formatBRL(simulationResults.extraMoneyFromCreche)} <span className="text-2xs text-slate-400 font-normal">/ano</span>
+                  <span className="text-xs font-bold text-emerald-700">
+                    +{formatBRL(simulationResults.extraMoneyFromCreche)} <span className="text-2xs text-slate-500 font-normal">/ano</span>
                   </span>
                 </div>
               </div>
@@ -1070,21 +1070,21 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
             {/* Simulation Impact Outcome Card */}
             <div className="bg-emerald-950/50 border border-emerald-500/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <p className="text-xs uppercase font-bold text-emerald-300 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <p className="text-xs uppercase font-bold text-emerald-800 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                   <span>Resultado da Simulação do FUNDEB ({financialYear})</span>
                 </p>
-                <p className="text-2xs text-slate-300">
+                <p className="text-2xs text-slate-700">
                   Com as alterações acima, você gera +<strong>{simulationResults.totalExtraWeighted.toFixed(1)}</strong> matrículas ponderadas extras para o município.
                 </p>
               </div>
 
               <div className="text-left sm:text-right shrink-0">
                 <p className="text-2xs text-emerald-200 uppercase font-semibold">Incremento Financeiro Adicional</p>
-                <p className="text-xl font-black text-emerald-400">
+                <p className="text-xl font-black text-emerald-700">
                   +{formatBRL(simulationResults.totalExtraMoneyAnnual)} <span className="text-xs text-white font-normal">/ano</span>
                 </p>
-                <p className="text-2xs text-slate-300">
+                <p className="text-2xs text-slate-700">
                   (Nova receita estimada total: <strong>{formatBRL(simulationResults.simulatedTotalRevenueAnnual)}</strong>)
                 </p>
               </div>
@@ -1211,10 +1211,10 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                   : 0;
 
                 return (
-                  <tr key={row.id} className={`hover:bg-slate-50/80 transition-colors ${row.physicalCount > 0 ? 'font-medium' : 'text-slate-400'}`}>
+                  <tr key={row.id} className={`hover:bg-slate-50/80 transition-colors ${row.physicalCount > 0 ? 'font-medium' : 'text-slate-500'}`}>
                     <td className="py-3 px-3">
                       <div className="font-bold text-slate-900">{row.etapa}</div>
-                      <div className="text-2xs text-slate-400">{row.descricaoLegis}</div>
+                      <div className="text-2xs text-slate-500">{row.descricaoLegis}</div>
                     </td>
                     <td className="py-3 px-3 text-slate-700">{row.modalidade}</td>
                     <td className="py-3 px-3 text-center">
@@ -1250,23 +1250,23 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
               })}
             </tbody>
             <tfoot>
-              <tr className="bg-slate-900 text-white font-extrabold text-xs">
+              <tr className="bg-slate-100 text-slate-900 font-extrabold text-xs">
                 <td colSpan={3} className="py-3.5 px-3 uppercase tracking-wider text-2xs">
                   TOTALIZADOR GERAL DA ESCOLA / REDE
                 </td>
                 <td className="py-3.5 px-3 text-center text-sm text-blue-400">
                   {calculations.totalPhysical}
                 </td>
-                <td className="py-3.5 px-3 text-center text-slate-300">
+                <td className="py-3.5 px-3 text-center text-slate-700">
                   {calculations.averageFactor.toFixed(2)}x (Médio)
                 </td>
                 <td className="py-3.5 px-3 text-center text-sm text-indigo-300">
                   {calculations.totalWeightedEnrollments.toFixed(1)}
                 </td>
-                <td className="py-3.5 px-3 text-right text-base text-emerald-400">
+                <td className="py-3.5 px-3 text-right text-base text-emerald-700">
                   {formatBRL(calculations.totalRevenueAnnual)}
                 </td>
-                <td className="py-3.5 px-3 text-right text-slate-300">
+                <td className="py-3.5 px-3 text-right text-slate-700">
                   100%
                 </td>
               </tr>
@@ -1276,40 +1276,40 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
       </div>
 
       {/* Multi-Year FUNDEB History Table & Stacked Chart (2021 to 2027) */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-slate-100 shadow-md space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 text-slate-900 shadow-xs space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-emerald-400" />
+            <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <TrendingUp className="w-5 h-5 text-emerald-700" />
               <span>Histórico de Repasses e Evolução do FUNDEB (2021 a 2027)</span>
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               Evolução histórica com base nos Censos Escolares e Portarias Interministeriais do Novo FUNDEB (Lei 14.113/2020)
             </p>
           </div>
 
           <div className="flex items-center space-x-3 shrink-0">
-            <label className="flex items-center space-x-2 text-2xs text-slate-300 font-semibold cursor-pointer bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
+            <label className="flex items-center space-x-2 text-2xs text-slate-700 font-semibold cursor-pointer bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
               <input
                 type="checkbox"
                 checked={useHistoricalEnrollments}
                 onChange={(e) => setUseHistoricalEnrollments(e.target.checked)}
-                className="w-3.5 h-3.5 text-blue-600 bg-slate-900 border-slate-700 rounded cursor-pointer"
+                className="w-3.5 h-3.5 text-blue-600 bg-white border-slate-200 rounded cursor-pointer"
               />
               <span>Aplicar Evolução Histórica de Matrículas (Censos 2020-2026)</span>
             </label>
 
-            <span className="text-2xs bg-blue-950 text-blue-300 border border-blue-800/80 px-3 py-1.5 rounded-xl font-bold">
+            <span className="text-2xs bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-xl font-bold">
               Rede Municipal
             </span>
           </div>
         </div>
 
         {/* Multi-Year Stacked Bar Chart */}
-        <div className="bg-slate-800/50 border border-slate-700/60 rounded-xl p-4">
-          <p className="text-xs font-bold text-slate-200 mb-3 flex items-center justify-between">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <p className="text-xs font-bold text-slate-800 mb-3 flex items-center justify-between">
             <span>Evolução do Valor Total Recebido / Projetado pelo Município (R$)</span>
-            <span className="text-2xs text-slate-400 font-normal">VAAF Base + VAAT União + VAAR Resultados</span>
+            <span className="text-2xs text-slate-500 font-normal">VAAF Base + VAAT União + VAAR Resultados</span>
           </p>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -1333,7 +1333,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-800/80 text-slate-300 font-bold border-b border-slate-700">
+              <tr className="bg-slate-100/80 text-slate-700 font-bold border-b border-slate-200">
                 <th className="py-3 px-3">Ano Financeiro</th>
                 <th className="py-3 px-3 text-center">Censo Base</th>
                 <th className="py-3 px-3 text-center">Status Portaria</th>
@@ -1352,11 +1352,11 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
               {multiYearHistory.map((row) => (
                 <tr 
                   key={row.financialYear}
-                  className={`transition-all hover:bg-slate-800/50 ${
-                    row.isCurrent ? 'bg-blue-950/60 font-bold border-l-4 border-l-blue-500' : ''
+                  className={`transition-all hover:bg-slate-50 ${
+                    row.isCurrent ? 'bg-blue-50/60 font-bold border-l-4 border-l-blue-500' : ''
                   }`}
                 >
-                  <td className="py-3 px-3 font-extrabold text-white flex items-center gap-2">
+                  <td className="py-3 px-3 font-extrabold text-slate-900 flex items-center gap-2">
                     <span>{row.financialYear}</span>
                     {row.isCurrent && (
                       <span className="text-2xs bg-blue-600 text-white px-2 py-0.5 rounded-md font-bold">
@@ -1364,52 +1364,52 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                       </span>
                     )}
                   </td>
-                  <td className="py-3 px-3 text-center text-slate-400">
+                  <td className="py-3 px-3 text-center text-slate-500">
                     Censo {row.censoYear}
                   </td>
                   <td className="py-3 px-3 text-center">
                     <span className={`text-2xs px-2 py-0.5 rounded-full font-bold ${
-                      row.status === 'Oficial Realizado' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/60' :
-                      row.status === 'Estimado' ? 'bg-amber-950 text-amber-400 border border-amber-800/60' :
+                      row.status === 'Oficial Realizado' ? 'bg-emerald-950 text-emerald-700 border border-emerald-200/60' :
+                      row.status === 'Estimado' ? 'bg-amber-950 text-amber-700 border border-amber-800/60' :
                       'bg-purple-950 text-purple-300 border border-purple-800/60'
                     }`}>
                       {row.status}
                     </span>
                   </td>
-                  <td className="py-3 px-3 text-right font-medium text-slate-300">
+                  <td className="py-3 px-3 text-right font-medium text-slate-700">
                     {row.physicalStudents > 0 ? row.physicalStudents.toLocaleString('pt-BR') : '-'}
                   </td>
-                  <td className="py-3 px-3 text-right font-bold text-white">
+                  <td className="py-3 px-3 text-right font-bold text-slate-900">
                     {row.weightedStudents > 0 ? row.weightedStudents.toFixed(1) : '-'}
                   </td>
-                  <td className="py-3 px-3 text-right text-slate-300">
+                  <td className="py-3 px-3 text-right text-slate-700">
                     {formatBRL(row.vaaf)}
                   </td>
-                  <td className="py-3 px-3 text-right text-emerald-400">
+                  <td className="py-3 px-3 text-right text-emerald-700">
                     +{formatBRL(row.vaat)}
                   </td>
                   <td className="py-3 px-3 text-right text-purple-300">
                     +{formatBRL(row.vaar)}
                   </td>
-                  <td className="py-3 px-3 text-right font-black text-white">
+                  <td className="py-3 px-3 text-right font-black text-slate-900">
                     {formatBRL(row.totalPerStudent)}
                   </td>
-                  <td className="py-3 px-3 text-right font-black text-emerald-400 text-sm">
+                  <td className="py-3 px-3 text-right font-black text-emerald-700 text-sm">
                     {row.weightedStudents > 0 ? formatBRL(row.totalRevenueAnnual) : 'R$ 0,00'}
                   </td>
-                  <td className="py-3 px-3 text-right text-slate-300">
+                  <td className="py-3 px-3 text-right text-slate-700">
                     {row.weightedStudents > 0 ? `${formatBRL(row.totalRevenueMonthly)}/mês` : 'R$ 0,00/mês'}
                   </td>
                   <td className="py-3 px-3 text-center">
                     {!row.isCurrent ? (
                       <button
                         onClick={() => handleSelectFinancialYear(row.financialYear)}
-                        className="text-2xs px-2.5 py-1 bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 rounded-lg transition-all font-semibold cursor-pointer border border-slate-700"
+                        className="text-2xs px-2.5 py-1 bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 rounded-lg transition-all font-semibold cursor-pointer border border-slate-200"
                       >
                         Carregar
                       </button>
                     ) : (
-                      <span className="text-2xs text-emerald-400 font-extrabold flex items-center justify-center gap-1">
+                      <span className="text-2xs text-emerald-700 font-extrabold flex items-center justify-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Selecionado
                       </span>

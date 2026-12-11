@@ -1639,7 +1639,7 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
     <div className="space-y-6">
       
       {/* Executive Header & KPI Summary Bar */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 text-white shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2">
             <span className="p-1.5 bg-blue-500/20 text-blue-400 rounded-lg border border-blue-500/30">
@@ -1669,7 +1669,7 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
             onClick={() => setTeacherDeficitFilter(teacherDeficitFilter === 'no_teachers' ? 'all' : 'no_teachers')}
             className={`px-3 py-2 rounded-xl text-center border transition cursor-pointer ${
               teacherDeficitFilter === 'no_teachers'
-                ? 'bg-red-600 text-white border-red-500 shadow-md ring-2 ring-red-400/50'
+                ? 'bg-red-600 text-white border-red-500 shadow-xs ring-2 ring-red-400/50'
                 : noTeachersCount > 0
                 ? 'bg-red-950/60 border-red-800/80 hover:bg-red-900/60 text-red-200'
                 : 'bg-slate-800/80 border-slate-700/80 text-slate-400'
@@ -1690,7 +1690,7 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
             onClick={() => setTeacherDeficitFilter(teacherDeficitFilter === 'missing_subjects' ? 'all' : 'missing_subjects')}
             className={`px-3 py-2 rounded-xl text-center border transition cursor-pointer ${
               teacherDeficitFilter === 'missing_subjects'
-                ? 'bg-amber-600 text-white border-amber-500 shadow-md ring-2 ring-amber-400/50'
+                ? 'bg-amber-600 text-white border-amber-500 shadow-xs ring-2 ring-amber-400/50'
                 : missingSubjectsCount > 0
                 ? 'bg-amber-950/60 border-amber-800/80 hover:bg-amber-900/60 text-amber-200'
                 : 'bg-slate-800/80 border-slate-700/80 text-slate-400'
@@ -1710,14 +1710,14 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
           <div className="relative">
             <button
               onClick={() => setShowExportMenu(!showExportMenu)}
-              className="flex items-center space-x-2 px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition shadow-md cursor-pointer"
+              className="flex items-center space-x-2 px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition shadow-xs cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Exportar</span>
             </button>
 
             {showExportMenu && (
-              <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-2 z-30 text-xs space-y-1 animate-in fade-in duration-150">
+              <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xs border border-slate-200 p-2 z-30 text-xs space-y-1 animate-in fade-in duration-150">
                 <button
                   onClick={handleExportTeacherDeficitPDF}
                   className="w-full text-left px-3 py-2 hover:bg-amber-50 flex items-center space-x-2 text-slate-800 font-bold rounded-xl cursor-pointer border border-amber-200 bg-amber-50/50"
@@ -1995,7 +1995,7 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
             <div
               key={`${cls.id}_${idx}`}
               onClick={() => setSelectedClassForModal(cls)}
-              className={`bg-white border rounded-2xl p-4.5 text-slate-800 shadow-xs flex flex-col justify-between transition-all hover:shadow-md cursor-pointer group ${
+              className={`bg-white border rounded-2xl p-4.5 text-slate-800 shadow-xs flex flex-col justify-between transition-all hover:shadow-xs cursor-pointer group ${
                 defInfo.statusType === 'sem_docente'
                   ? 'border-red-300 hover:border-red-400 bg-red-50/20'
                   : defInfo.statusType === 'materias_faltando'
@@ -2192,7 +2192,7 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
       {/* Class Detail Modal ("Ficha da Turma") */}
       {selectedClassForModal && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-xs overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             
             {/* Modal Header */}
             <div className="bg-slate-900 text-white p-5 flex items-start justify-between shrink-0">
@@ -2213,7 +2213,7 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
               <div className="flex items-center space-x-2">
                 <button
                   onClick={() => handleExportSingleClassPDF(selectedClassForModal)}
-                  className="flex items-center space-x-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition shadow-md cursor-pointer"
+                  className="flex items-center space-x-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition shadow-xs cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Imprimir Ficha (PDF)</span>

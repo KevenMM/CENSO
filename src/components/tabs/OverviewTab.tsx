@@ -751,16 +751,16 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         </div>
 
         {/* Top KPI Cards (Interactive - 6 Cards) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-4">
           
           {/* 1. Total Unique Students */}
           <div
             onClick={() => openStudentsDrilldown(`Todos os Alunos Únicos (${dataset.students.length})`, `${schoolName} — Censo ${dataset.year}`, dataset.students)}
-            className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-3.5 text-slate-800 shadow-2xs hover:border-blue-500 hover:bg-blue-50/30 transition-all cursor-pointer group flex flex-col justify-between"
+            className="bg-white border border-slate-200 rounded-xl p-4 text-slate-800 shadow-2xs hover:border-blue-500 transition-colors cursor-pointer group flex flex-col justify-between"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider group-hover:text-blue-700">Alunos Únicos</span>
-              <div className="p-1.5 bg-blue-100/70 text-blue-700 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-600 group-hover:text-blue-700 min-w-0 truncate">Alunos Únicos</span>
+              <div className="p-1.5 bg-slate-100 text-slate-600 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0">
                 <Users className="w-4 h-4" />
               </div>
             </div>
@@ -807,11 +807,11 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                 'por_escola'
               )
             }
-            className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-3.5 text-slate-800 shadow-2xs hover:border-emerald-500 hover:bg-emerald-50/30 transition-all cursor-pointer group flex flex-col justify-between"
+            className="bg-white border border-slate-200 rounded-xl p-4 text-slate-800 shadow-2xs hover:border-blue-500 transition-colors cursor-pointer group flex flex-col justify-between"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider group-hover:text-emerald-700">Corpo Docente</span>
-              <div className="p-1.5 bg-emerald-100/70 text-emerald-700 rounded-xl group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-600 group-hover:text-blue-700 min-w-0 truncate">Corpo Docente</span>
+              <div className="p-1.5 bg-slate-100 text-slate-600 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0">
                 <GraduationCap className="w-4 h-4" />
               </div>
             </div>
@@ -865,11 +865,11 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
           {/* 3. Classes Count */}
           <div
             onClick={() => openClassesDrilldown(`Quadro de Turmas Ativas (${deduplicatedClassesForInclusion.length})`, `${schoolName} — Censo ${dataset.year}`, deduplicatedClassesForInclusion)}
-            className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-3.5 text-slate-800 shadow-2xs hover:border-indigo-500 hover:bg-indigo-50/30 transition-all cursor-pointer group flex flex-col justify-between"
+            className="bg-white border border-slate-200 rounded-xl p-4 text-slate-800 shadow-2xs hover:border-blue-500 transition-colors cursor-pointer group flex flex-col justify-between"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider group-hover:text-indigo-700">Turmas</span>
-              <div className="p-1.5 bg-indigo-100/70 text-indigo-700 rounded-xl group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-600 group-hover:text-blue-700 min-w-0 truncate">Turmas</span>
+              <div className="p-1.5 bg-slate-100 text-slate-600 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0">
                 <School className="w-4 h-4" />
               </div>
             </div>
@@ -889,11 +889,11 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             onClick={() => {
               openStudentsDrilldown(`Educação Especial (${deficienciasCount} Alunos) • Inclusão Geral (${uniqueInclusionCount})`, `Estudantes com Deficiência, TEA ou Altas Habilidades (${deficienciasCount})`, deficienciasList);
             }}
-            className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-3.5 text-slate-800 shadow-2xs hover:border-purple-500 hover:bg-purple-50/30 transition-all cursor-pointer group flex flex-col justify-between"
+            className="bg-white border border-slate-200 rounded-xl p-4 text-slate-800 shadow-2xs hover:border-blue-500 transition-colors cursor-pointer group flex flex-col justify-between"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider group-hover:text-purple-700">Educação Especial</span>
-              <div className="p-1.5 bg-purple-100/70 text-purple-700 rounded-xl group-hover:bg-purple-600 group-hover:text-white transition-colors">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-600 group-hover:text-blue-700 min-w-0 truncate">Educação Especial</span>
+              <div className="p-1.5 bg-slate-100 text-slate-600 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0">
                 <HeartHandshake className="w-4 h-4" />
               </div>
             </div>
@@ -922,12 +922,12 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                 openStudentsDrilldown(`Alunos em Tempo Integral ≥ 35h (${integralCompAnalysis.totalIntegralCount})`, `${integralCompAnalysis.directIntegralCountX} Direto + ${integralCompAnalysis.composedIntegralCountY} via Ativ. Complementar`, integralCompAnalysis.totalIntegralStudents);
               }
             }}
-            className="bg-emerald-50/70 border border-emerald-200/90 rounded-2xl p-3.5 text-slate-800 shadow-2xs hover:border-emerald-600 hover:bg-emerald-100/50 transition-all cursor-pointer group flex flex-col justify-between"
+            className="bg-white border border-slate-200 rounded-xl p-4 text-slate-800 shadow-2xs hover:border-emerald-500 transition-colors cursor-pointer group flex flex-col justify-between"
             title="Clique para abrir a análise completa de Tempo Integral (35h+)"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-extrabold text-emerald-800 uppercase tracking-wider">Tempo Integral</span>
-              <div className="p-1.5 bg-emerald-200/80 text-emerald-800 rounded-xl group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-emerald-800 min-w-0 truncate">Tempo Integral</span>
+              <div className="p-1.5 bg-emerald-50 text-emerald-700 rounded-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors shrink-0">
                 <Sun className="w-4 h-4" />
               </div>
             </div>
@@ -957,12 +957,12 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                 openStudentsDrilldown(`Alunos em Atividade Complementar (${integralCompAnalysis.complementarUniqueCount})`, `${integralCompAnalysis.complementarTotalEnrollments} matrículas em oficinas`, integralCompAnalysis.complementarUniqueStudents);
               }
             }}
-            className="bg-violet-50/70 border border-violet-200/90 rounded-2xl p-3.5 text-slate-800 shadow-2xs hover:border-violet-600 hover:bg-violet-100/50 transition-all cursor-pointer group flex flex-col justify-between"
+            className="bg-white border border-slate-200 rounded-xl p-4 text-slate-800 shadow-2xs hover:border-blue-500 transition-colors cursor-pointer group flex flex-col justify-between"
             title="Clique para abrir a análise completa de Atividade Complementar"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-extrabold text-violet-800 uppercase tracking-wider">Ativ. Complementar</span>
-              <div className="p-1.5 bg-violet-200/80 text-violet-800 rounded-xl group-hover:bg-violet-600 group-hover:text-white transition-colors">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-700 group-hover:text-blue-700 min-w-0 truncate">Ativ. Complementar</span>
+              <div className="p-1.5 bg-slate-100 text-slate-600 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0">
                 <Puzzle className="w-4 h-4" />
               </div>
             </div>

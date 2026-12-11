@@ -591,7 +591,7 @@ export const CrossTabulationTab: React.FC<CrossTabulationTabProps> = ({
 
       {/* Multi-School Selection Panel */}
       {allSchools && allSchools.length > 0 && (
-        <div className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-5 shadow-sm space-y-3">
+        <div className="bg-[#0B192C] text-white rounded-2xl p-5 shadow-sm space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
             <div className="flex items-center space-x-2.5">
               <div className="p-2 bg-indigo-500/20 text-indigo-300 rounded-xl border border-indigo-500/30">

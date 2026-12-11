@@ -1112,7 +1112,7 @@ export const StudentsTab: React.FC<StudentsTabProps> = ({
             </button>
 
             {isExportMenuOpen && (
-              <div className="absolute right-0 mt-2 w-72 bg-white border border-slate-200 rounded-2xl shadow-xl z-20 overflow-hidden py-1.5 text-xs text-slate-700">
+              <div className="absolute right-0 mt-2 w-72 bg-white border border-slate-200 rounded-2xl shadow-xs z-20 overflow-hidden py-1.5 text-xs text-slate-700">
                 <div className="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                   Relatórios em PDF Oficial
                 </div>
