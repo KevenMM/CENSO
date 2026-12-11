@@ -3,6 +3,7 @@ import { SchoolInfo, SchoolDataset, StudentRecord, ReportHeaderConfig, ActiveTab
 import { loadSchoolsFromStorage, saveSchoolsToStorage, resetToDefaultData, resetToCenso32Schools, clearAllData, loadHeaderConfigFromStorage, saveHeaderConfigToStorage } from './utils/storage';
 import { getActiveSchoolIds, getSchoolStatusCategory, getSchoolDisplayName } from './utils/schoolUtils';
 import { Navbar } from './components/Navbar';
+import { Sidebar } from './components/Sidebar';
 import { SchoolManagerModal } from './components/SchoolManagerModal';
 import { CensoSchoolsManagerModal } from './components/CensoSchoolsManagerModal';
 import { FileImportModal } from './components/FileImportModal';
@@ -56,6 +57,8 @@ export function App() {
   const [isConfigModalOpen, setIsConfigModalOpen] = useState(false);
   const [selectedStudentForDetail, setSelectedStudentForDetail] = useState<StudentRecord | null>(null);
   const [headerConfig, setHeaderConfig] = useState<ReportHeaderConfig>(DEFAULT_HEADER_CONFIG);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Initialize schools and header config from storage on mount
   useEffect(() => {
@@ -527,42 +530,124 @@ export function App() {
     );
   }
 
+  const teacherBadgeLabel = (() => {
+    const uniqueCount = getDeduplicatedTeachers(currentDataset?.teachers || []).length;
+    const schoolCount = currentDataset?.teachersSchoolEnrollmentsCount || uniqueCount;
+    return schoolCount > uniqueCount ? `${schoolCount}/${uniqueCount}` : String(uniqueCount);
+  })();
+
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-[#F5F6F8] text-slate-900 flex font-sans selection:bg-blue-600 selection:text-white">
       
-      {/* Navbar Header */}
-      <Navbar
-        schools={schools}
-        selectedSchoolIds={selectedSchoolIds}
-        selectedYear={selectedYear}
-        onSelectSchoolIds={handleSelectSchoolIds}
-        onSelectYear={(yr) => setSelectedYear(yr)}
-        onOpenPrintModal={() => setIsPrintModalOpen(true)}
-        onOpenConfigModal={() => setIsConfigModalOpen(true)}
-        onOpenCensoModal={() => setIsCensoModalOpen(true)}
-        onOpenAuditReportsModal={() => setIsAuditReportsModalOpen(true)}
-        onOpenFolderModal={() => setIsFolderModalOpen(true)}
-        headerConfig={headerConfig}
+      {/* Sidebar Navigation */}
+      <Sidebar
+        activeTab={activeTab}
+        onSelectTab={(tab) => setActiveTab(tab)}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+        studentsCount={currentDataset?.students.length || 0}
+        teachersLabel={teacherBadgeLabel}
+        classesCount={currentDataset?.classes.length || 0}
+        municipalityLabel={headerConfig?.line2 || 'Gestão Educacional'}
       />
 
-      {/* Main Body Layout */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* Navbar Header */}
+        <Navbar
+          schools={schools}
+          selectedSchoolIds={selectedSchoolIds}
+          selectedYear={selectedYear}
+          onSelectSchoolIds={handleSelectSchoolIds}
+          onSelectYear={(yr) => setSelectedYear(yr)}
+          onOpenPrintModal={() => setIsPrintModalOpen(true)}
+          onOpenConfigModal={() => setIsConfigModalOpen(true)}
+          onOpenCensoModal={() => setIsCensoModalOpen(true)}
+          onOpenAuditReportsModal={() => setIsAuditReportsModalOpen(true)}
+          onOpenFolderModal={() => setIsFolderModalOpen(true)}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          headerConfig={headerConfig}
+        />
+
+        {/* Main Body Layout */}
+        <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         
-        {selectedSchools.length === 0 ? (
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-10 text-center max-w-lg mx-auto space-y-4 my-12 shadow-xl">
-            <div className="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mx-auto border border-amber-500/20">
-              <Building2 className="w-7 h-7" />
+        {schools.length === 0 ? (
+          <div className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 max-w-3xl mx-auto my-8 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+              <div>
+                <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 mb-2">
+                  Censo Escolar {selectedYear} • Modo Offline
+                </span>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                  Configure sua rede municipal em 3 passos
+                </h2>
+                <p className="text-sm text-slate-600 mt-1">
+                  O sistema está limpo e pronto para receber os dados das escolas do seu município.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <button
+                type="button"
+                onClick={() => setIsFolderModalOpen(true)}
+                className="text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 transition-all cursor-pointer group"
+              >
+                <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center mb-3 font-bold text-sm">
+                  1
+                </div>
+                <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-700">Importar Pastas</h3>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Carregue pastas com planilhas CSV ou Excel de várias escolas de uma só vez.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsConfigModalOpen(true)}
+                className="text-left p-4 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition-all cursor-pointer group"
+              >
+                <div className="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center mb-3 font-bold text-sm">
+                  2
+                </div>
+                <h3 className="text-sm font-bold text-slate-900">Timbrado Oficial</h3>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Personalize prefeitura, secretaria, brasões e assinaturas para os PDFs.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsSchoolModalOpen(true)}
+                className="text-left p-4 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition-all cursor-pointer group"
+              >
+                <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-800 border border-slate-200 flex items-center justify-center mb-3 font-bold text-sm">
+                  3
+                </div>
+                <h3 className="text-sm font-bold text-slate-900">Cadastrar Escola</h3>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Adicione unidades escolares manualmente com código INEP e localização.
+                </p>
+              </button>
+            </div>
+          </div>
+        ) : selectedSchools.length === 0 ? (
+          <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center max-w-lg mx-auto space-y-4 my-12 shadow-xs">
+            <div className="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center mx-auto border border-amber-200">
+              <Building2 className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-100">Nenhuma Escola Selecionada</h3>
-              <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+              <h3 className="text-lg font-bold text-slate-900">Nenhuma Escola Selecionada</h3>
+              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
                 Você desmarcou todas as escolas. Selecione pelo menos uma escola no menu superior para visualizar dados, relatórios e estatísticas.
               </p>
             </div>
             <div className="pt-2">
               <button
                 onClick={() => handleSelectSchoolIds(getActiveSchoolIds(schools))}
-                className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs shadow-md transition-all cursor-pointer inline-flex items-center space-x-2"
+                className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-xs transition-all cursor-pointer inline-flex items-center space-x-2"
               >
                 <span>Selecionar Escolas Em Atividade ({schools.filter(s => getSchoolStatusCategory(s) === 'em_atividade').length})</span>
               </button>
@@ -570,169 +655,6 @@ export function App() {
           </div>
         ) : (
           <>
-            {/* Navigation Tabs Bar */}
-            <div className="relative flex items-center bg-slate-900 border border-slate-800 rounded-2xl p-1.5 shadow-md">
-              <button
-                onClick={() => scrollTabs('left')}
-                className="p-2 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 rounded-xl transition cursor-pointer shrink-0 mr-1 shadow-xs flex items-center justify-center border border-slate-700/50"
-                title="Rolar abas para a esquerda"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-
-              <div 
-                ref={tabsRef} 
-                className="flex items-center overflow-x-auto scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent gap-1.5 scroll-smooth py-0.5 px-0.5 flex-1"
-              >
-                <button
-                  onClick={() => setActiveTab('overview')}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === 'overview'
-                      ? 'bg-blue-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                  }`}
-                >
-                  <BarChart3 className="w-4 h-4" />
-                  <span>Geral</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('students')}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === 'students'
-                      ? 'bg-blue-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                  }`}
-                >
-                  <Users className="w-4 h-4" />
-                  <span>Alunos ({currentDataset?.students.length || 0})</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('teachers')}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === 'teachers'
-                      ? 'bg-blue-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                  }`}
-                >
-                  <GraduationCap className="w-4 h-4" />
-                  <span>
-                    Corpo Docente ({
-                      (() => {
-                        const uniqueCount = getDeduplicatedTeachers(currentDataset?.teachers || []).length;
-                        const schoolCount = currentDataset?.teachersSchoolEnrollmentsCount || uniqueCount;
-                        return schoolCount > uniqueCount ? `${schoolCount} / ${uniqueCount}` : uniqueCount;
-                      })()
-                    })
-                  </span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('classes')}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === 'classes'
-                      ? 'bg-blue-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                  }`}
-                >
-                  <School className="w-4 h-4" />
-                  <span>Turmas ({currentDataset?.classes.length || 0})</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('integral')}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === 'integral'
-                      ? 'bg-emerald-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                  }`}
-                >
-                  <Sun className="w-4 h-4 text-emerald-400" />
-                  <span>Tempo Integral (35h+)</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('complementar')}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === 'complementar'
-                      ? 'bg-violet-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                  }`}
-                >
-                  <Puzzle className="w-4 h-4 text-violet-400" />
-                  <span>Ativ. Complementar</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('crosstab')}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === 'crosstab'
-                      ? 'bg-indigo-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                  }`}
-                >
-                  <Layers className="w-4 h-4" />
-                  <span>Cruzador de Dados</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('weighted')}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === 'weighted'
-                      ? 'bg-blue-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                  }`}
-                >
-                  <Calculator className="w-4 h-4 text-blue-400" />
-                  <span>Matrículas Ponderadas & FUNDEB</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('quickanswers')}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === 'quickanswers'
-                      ? 'bg-purple-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                  }`}
-                >
-                  <FileCheck className="w-4 h-4" />
-                  <span>Relatórios Burocracia</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('comparison')}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === 'comparison'
-                      ? 'bg-emerald-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                  }`}
-                >
-                  <GitCompare className="w-4 h-4" />
-                  <span>Comparar Anos</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('audit')}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === 'audit'
-                      ? 'bg-red-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                  }`}
-                >
-                  <ShieldAlert className="w-4 h-4 text-red-400" />
-                  <span>Auditoria & Alertas</span>
-                </button>
-              </div>
-
-              <button
-                onClick={() => scrollTabs('right')}
-                className="p-2 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 rounded-xl transition cursor-pointer shrink-0 ml-1 shadow-xs flex items-center justify-center border border-slate-700/50"
-                title="Rolar abas para a direita"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
 
         {/* Tab Content Display */}
         {currentDataset ? (
@@ -855,17 +777,17 @@ export function App() {
             )}
           </>
         ) : (
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-10 text-center space-y-4">
-            <Upload className="w-12 h-12 text-slate-500 mx-auto" />
-            <h3 className="text-base font-bold text-slate-200">
+          <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-4 shadow-xs">
+            <Upload className="w-10 h-10 text-slate-400 mx-auto" />
+            <h3 className="text-base font-bold text-slate-900">
               Nenhum dado importado para o ano {selectedYear}
             </h3>
-            <p className="text-xs text-slate-400 max-w-md mx-auto">
-              Clique no botão abaixo para anexar até 5 arquivos Excel ou CSV da escola <strong className="text-slate-200">{getSchoolDisplayName(currentSchool)}</strong>.
+            <p className="text-xs text-slate-500 max-w-md mx-auto">
+              Clique no botão abaixo para anexar até 5 arquivos Excel ou CSV da escola <strong className="text-slate-800">{getSchoolDisplayName(currentSchool)}</strong>.
             </p>
             <button
               onClick={() => setIsImportModalOpen(true)}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl shadow transition-colors"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
             >
               Importar Relatórios ({selectedYear})
             </button>
@@ -875,6 +797,7 @@ export function App() {
         )}
 
       </main>
+      </div>
 
       {/* Modals */}
       <CensoSchoolsManagerModal

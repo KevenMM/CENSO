@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { SchoolInfo, ReportHeaderConfig } from '../types';
-import { School, Calendar, Printer, Settings, Building2, ChevronDown, ChevronLeft, ChevronRight, Search, X, CheckSquare, Square, ShieldCheck, FolderOpen } from 'lucide-react';
+import { School, Calendar, Printer, Settings, Building2, ChevronDown, ChevronLeft, ChevronRight, Search, X, CheckSquare, Square, ShieldCheck, FolderOpen, Menu } from 'lucide-react';
 import { groupAndSortSchools, getActiveSchoolIds, getSchoolDisplayName } from '../utils/schoolUtils';
 import { fixMojibake } from '../utils/csvParser';
 
@@ -23,6 +23,7 @@ interface NavbarProps {
   onOpenMasterImportModal?: () => void;
   onOpenAuditReportsModal?: () => void;
   onOpenFolderModal?: () => void;
+  onOpenMobileMenu?: () => void;
   headerConfig?: ReportHeaderConfig;
 }
 
@@ -38,6 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenMasterImportModal,
   onOpenAuditReportsModal,
   onOpenFolderModal,
+  onOpenMobileMenu,
   headerConfig,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -109,26 +111,30 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="bg-white text-slate-800 border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between py-3 gap-3">
+      <div className="w-full px-4 sm:px-6">
+        <div className="flex items-center justify-between h-16 gap-3">
           
-          {/* Brand */}
-          <div className="flex items-center space-x-3 w-full md:w-auto justify-between md:justify-start">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold shadow-xs">
-                <School className="w-5 h-5" />
-              </div>
-              <div>
-                <h1 className="text-base font-bold text-slate-900 tracking-tight leading-tight">
-                  CENSO — Analisador de Relatórios Escolares
-                </h1>
-                <p className="text-xs text-slate-500 font-medium">{headerConfig?.line2 || 'Gestão Educacional Municipal'}</p>
-              </div>
-            </div>
-          </div>
+          {/* Left: Mobile Menu + School & Year Controls */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            {onOpenMobileMenu && (
+              <button
+                type="button"
+                onClick={onOpenMobileMenu}
+                className="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer shrink-0"
+                aria-label="Abrir menu de navegação"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+            )}
 
-          {/* School & Year Controls */}
-          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-start md:justify-end relative">
+            <div className="flex lg:hidden items-center gap-2 shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-[#0B192C] flex items-center justify-center text-white font-extrabold text-xs">
+                C
+              </div>
+              <span className="text-sm font-extrabold text-slate-900 tracking-tight">CENSO</span>
+            </div>
+
+            <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
             
             {/* Multi-School Selector Button */}
             <div className="relative">
@@ -523,15 +529,20 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
               );
             })()}
+            </div>
+          </div>
+
+          {/* Right: Action Controls */}
+          <div className="flex items-center gap-1.5 shrink-0">
 
             {/* Relatório Impresso Button */}
             <button
               onClick={onOpenPrintModal}
               title="Gerar Relatório Imprimível"
-              className="flex items-center space-x-1 bg-white hover:bg-slate-50 text-slate-700 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 transition-colors cursor-pointer shadow-2xs"
+              className="flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 transition-colors cursor-pointer"
             >
-              <Printer className="w-3.5 h-3.5 text-slate-600" />
-              <span className="hidden sm:inline">Relatório Impresso</span>
+              <Printer className="w-3.5 h-3.5 text-slate-500" />
+              <span className="hidden xl:inline">Impresso</span>
             </button>
 
             {/* Relatórios de Análise & Auditoria Cruzada Button */}
@@ -539,10 +550,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 onClick={onOpenAuditReportsModal}
                 title="Relatório de Análise de Erros e Auditoria Cruzada (Educacenso)"
-                className="flex items-center space-x-1.5 bg-purple-700 hover:bg-purple-800 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer border border-purple-600"
+                className="flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 transition-colors cursor-pointer"
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-purple-200" />
-                <span className="hidden md:inline">Análise & Auditoria</span>
+                <ShieldCheck className="w-3.5 h-3.5 text-slate-500" />
+                <span className="hidden xl:inline">Auditoria</span>
               </button>
             )}
 
@@ -550,41 +561,40 @@ export const Navbar: React.FC<NavbarProps> = ({
             {onOpenCensoModal && (
               <button
                 onClick={onOpenCensoModal}
-                title="Acompanhamento e Gerenciamento das Escolas do Censo Escolar"
-                className="flex items-center space-x-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer border border-blue-500"
+                title="Acompanhamento e Gerenciamento das Escolas da Rede"
+                className="flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 transition-colors cursor-pointer"
               >
-                <Building2 className="w-3.5 h-3.5 text-blue-200" />
-                <span className="hidden md:inline">Censo Escolar</span>
-                <span className="text-[10px] font-extrabold bg-white/20 px-1.5 py-0.2 rounded-full">
+                <Building2 className="w-3.5 h-3.5 text-blue-600" />
+                <span className="hidden md:inline">Escolas</span>
+                <span className="text-[11px] font-bold bg-slate-100 text-slate-700 px-1.5 py-0.2 rounded-md tabular-nums">
                   {schools.length}
                 </span>
               </button>
             )}
 
-            {/* Importar por Pastas Button */}
+            {/* Importar por Pastas Button (Primary Action) */}
             {onOpenFolderModal && (
               <button
                 onClick={onOpenFolderModal}
                 title="Importar Arquivos de Escolas Organizados em Pastas"
-                className="flex items-center space-x-1.5 bg-teal-700 hover:bg-teal-800 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer border border-teal-600"
+                className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
               >
-                <FolderOpen className="w-3.5 h-3.5 text-teal-200" />
-                <span>Importar Pastas</span>
+                <FolderOpen className="w-3.5 h-3.5 text-blue-100" />
+                <span className="hidden sm:inline">Importar Pastas</span>
               </button>
             )}
 
-            {/* Configurações Button - Positioned on the far right */}
+            {/* Configurações Button */}
             {onOpenConfigModal && (
               <button
                 onClick={onOpenConfigModal}
                 title="Configurações Gerais, Timbrado e Gerenciamento de Escolas e Dados"
-                className="flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
               >
-                <Settings className="w-3.5 h-3.5 text-blue-400" />
-                <span>Configurações</span>
+                <Settings className="w-3.5 h-3.5 text-slate-300" />
+                <span className="hidden sm:inline">Configurações</span>
               </button>
             )}
-
           </div>
 
         </div>
