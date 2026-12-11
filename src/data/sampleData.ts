@@ -1,9 +1,7 @@
 import { SchoolInfo } from '../types';
 import { getInitialCensoSchools } from './censoSchools';
 
-// Returns the 32 Censo Porto de Pedras schools as default data
+// Returns initial schools list (empty by default for multi-municipality use)
 export function getSampleSchools(): SchoolInfo[] {
   return getInitialCensoSchools();
 }
-
-

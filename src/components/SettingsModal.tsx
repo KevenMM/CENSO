@@ -274,7 +274,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         id: `school_${Date.now()}`,
         nome: schoolName.trim(),
         codigoInep: schoolInep.trim(),
-        municipio: 'PORTO DE PEDRAS',
+        municipio: formConfig.line2 || 'Município',
         uf: 'AL',
         situacaoFuncionamento: 'Em atividade',
         situacaoFechamento: 'Aberta',
@@ -472,8 +472,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       fontSize: formConfig.fontSize === '10' ? '10px' : formConfig.fontSize === '12' ? '12px' : '11px'
                     }}
                   >
-                    <p className="font-bold uppercase text-slate-900">{formConfig.line1 || 'ESTADO DE ALAGOAS'}</p>
-                    <p className="font-bold uppercase text-slate-900">{formConfig.line2 || 'PREFEITURA MUNICIPAL DE PORTO DE PEDRAS'}</p>
+                    <p className="font-bold uppercase text-slate-900">{formConfig.line1 || 'ESTADO / UF'}</p>
+                    <p className="font-bold uppercase text-slate-900">{formConfig.line2 || 'PREFEITURA MUNICIPAL'}</p>
                     <p className="font-bold uppercase text-slate-900">{formConfig.line3 || 'SECRETARIA MUNICIPAL DE EDUCAÇÃO'}</p>
                     <p className="font-bold uppercase text-blue-900 mt-1">{formConfig.line4 || `CENSO ESCOLAR - ${selectedYear || '2026'}`}</p>
                     <p className="font-bold uppercase text-slate-800">{formConfig.line5 || defaultLine5}</p>
@@ -600,7 +600,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       type="text"
                       value={formConfig.line1}
                       onChange={(e) => setFormConfig({ ...formConfig, line1: e.target.value })}
-                      placeholder="Ex: ESTADO DE ALAGOAS"
+                      placeholder="Ex: ESTADO / UF"
                       className="w-full px-3 py-1.5 border border-slate-300 rounded-xl font-bold uppercase text-xs"
                     />
                   </div>
@@ -611,7 +611,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       type="text"
                       value={formConfig.line2}
                       onChange={(e) => setFormConfig({ ...formConfig, line2: e.target.value })}
-                      placeholder="Ex: PREFEITURA MUNICIPAL DE PORTO DE PEDRAS"
+                      placeholder="Ex: PREFEITURA MUNICIPAL"
                       className="w-full px-3 py-1.5 border border-slate-300 rounded-xl font-bold uppercase text-xs"
                     />
                   </div>

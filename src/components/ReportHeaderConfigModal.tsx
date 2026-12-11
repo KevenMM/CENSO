@@ -12,10 +12,10 @@ interface ReportHeaderConfigModalProps {
 }
 
 export const DEFAULT_HEADER_CONFIG: ReportHeaderConfig = {
-  line1: 'ESTADO DE ALAGOAS',
-  line2: 'PREFEITURA MUNICIPAL DE PORTO DE PEDRAS',
+  line1: 'ESTADO / UF',
+  line2: 'PREFEITURA MUNICIPAL',
   line3: 'SECRETARIA MUNICIPAL DE EDUCAÇÃO',
-  line4: 'CENSO ESCOLAR - 2026',
+  line4: 'CENSO ESCOLAR',
   line5: '',
   footerText: '',
   showSignaturesInPdf: true,
@@ -201,8 +201,8 @@ export const ReportHeaderConfigModal: React.FC<ReportHeaderConfigModalProps> = (
                     fontSize: formConfig.fontSize === '10' ? '10px' : formConfig.fontSize === '12' ? '12px' : '11px'
                   }}
                 >
-                  <p className="font-bold uppercase text-slate-900">{formConfig.line1 || 'ESTADO DE ALAGOAS'}</p>
-                  <p className="font-bold uppercase text-slate-900">{formConfig.line2 || 'PREFEITURA MUNICIPAL DE PORTO DE PEDRAS'}</p>
+                  <p className="font-bold uppercase text-slate-900">{formConfig.line1 || 'ESTADO / UF'}</p>
+                  <p className="font-bold uppercase text-slate-900">{formConfig.line2 || 'PREFEITURA MUNICIPAL'}</p>
                   <p className="font-bold uppercase text-slate-900">{formConfig.line3 || 'SECRETARIA MUNICIPAL DE EDUCAÇÃO'}</p>
                   <p className="font-bold uppercase text-blue-900 mt-1">{formConfig.line4 || 'CENSO ESCOLAR - 2026'}</p>
                   <p className="font-bold uppercase text-slate-800">{formConfig.line5 || defaultLine5}</p>
@@ -335,7 +335,7 @@ export const ReportHeaderConfigModal: React.FC<ReportHeaderConfigModalProps> = (
                   type="text"
                   value={formConfig.line1}
                   onChange={(e) => setFormConfig({ ...formConfig, line1: e.target.value })}
-                  placeholder="Ex: ESTADO DE ALAGOAS"
+                  placeholder="Ex: ESTADO / UF"
                   className="w-full px-3 py-1.5 border border-slate-300 rounded-xl font-bold uppercase text-xs"
                 />
               </div>
@@ -346,7 +346,7 @@ export const ReportHeaderConfigModal: React.FC<ReportHeaderConfigModalProps> = (
                   type="text"
                   value={formConfig.line2}
                   onChange={(e) => setFormConfig({ ...formConfig, line2: e.target.value })}
-                  placeholder="Ex: PREFEITURA MUNICIPAL DE PORTO DE PEDRAS"
+                  placeholder="Ex: PREFEITURA MUNICIPAL"
                   className="w-full px-3 py-1.5 border border-slate-300 rounded-xl font-bold uppercase text-xs"
                 />
               </div>

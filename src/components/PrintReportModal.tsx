@@ -231,8 +231,8 @@ export const PrintReportModal: React.FC<PrintReportModalProps> = ({
       subtitleOverride ||
       `${schoolName}${effectiveSchoolInep ? ` (INEP: ${effectiveSchoolInep})` : ''}`;
 
-    const line1 = fixMojibake(headerConfig?.line1 || 'ESTADO DE ALAGOAS');
-    const line2 = fixMojibake(headerConfig?.line2 || 'PREFEITURA MUNICIPAL DE PORTO DE PEDRAS');
+    const line1 = fixMojibake(headerConfig?.line1 || 'ESTADO / UF');
+    const line2 = fixMojibake(headerConfig?.line2 || 'PREFEITURA MUNICIPAL');
     const line3 = fixMojibake(headerConfig?.line3 || 'SECRETARIA MUNICIPAL DE EDUCAÇÃO');
     const line4 = fixMojibake(headerConfig?.line4 || `CENSO ESCOLAR - ${effectiveYear}`);
     const line5 = fixMojibake(
@@ -962,10 +962,10 @@ export const PrintReportModal: React.FC<PrintReportModalProps> = ({
 
         <div className="flex-1 text-center space-y-0.5 leading-tight">
           <p className="font-extrabold uppercase text-sm sm:text-base text-slate-900">
-            {fixMojibake(headerConfig?.line1 || 'ESTADO DE ALAGOAS')}
+            {fixMojibake(headerConfig?.line1 || 'ESTADO / UF')}
           </p>
           <p className="font-bold uppercase text-xs sm:text-sm text-slate-900">
-            {fixMojibake(headerConfig?.line2 || 'PREFEITURA MUNICIPAL DE PORTO DE PEDRAS')}
+            {fixMojibake(headerConfig?.line2 || 'PREFEITURA MUNICIPAL')}
           </p>
           <p className="font-bold uppercase text-xs text-slate-900">
             {fixMojibake(headerConfig?.line3 || 'SECRETARIA MUNICIPAL DE EDUCAÇÃO')}

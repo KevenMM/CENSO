@@ -601,7 +601,7 @@ export const FolderImportModal: React.FC<FolderImportModalProps> = ({
           id: schoolId,
           codigoInep: merged.schoolInep,
           nome: merged.schoolName,
-          municipio: baseSchool?.municipio || 'Porto de Pedras',
+          municipio: baseSchool?.municipio || 'Município',
           uf: baseSchool?.uf || 'AL',
           localizacao: baseSchool?.localizacao || 'Urbana',
           dependenciaAdministrativa: baseSchool?.dependenciaAdministrativa || 'Municipal',

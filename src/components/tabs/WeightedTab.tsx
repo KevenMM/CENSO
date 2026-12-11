@@ -565,7 +565,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
               className="px-3.5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border border-emerald-400/40 rounded-xl text-xs font-extrabold transition-all flex items-center space-x-2 cursor-pointer shadow-md"
             >
               <Sparkles className="w-4 h-4 text-yellow-300" />
-              <span>Ajustar para Porto de Pedras ({financialYear})</span>
+              <span>Parâmetros Oficiais ({financialYear})</span>
             </button>
 
             <button
@@ -675,7 +675,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
 
           </div>
 
-          {/* Complementações da União (VAAT + VAAR) for Porto de Pedras - AL */}
+          {/* Complementações da União (VAAT + VAAR) */}
           <div className="bg-slate-800/70 border border-slate-700/80 rounded-xl p-3.5 grid grid-cols-1 md:grid-cols-2 gap-4">
             
             {/* VAAT Toggle & Input */}
@@ -691,7 +691,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                 <label htmlFor="includeVaat" className="cursor-pointer min-w-0">
                   <p className="text-xs font-bold text-slate-200 flex items-center gap-1.5 truncate">
                     <span>2. Complementação VAAT (União)</span>
-                    <span className="text-2xs bg-emerald-900/60 text-emerald-300 px-1.5 py-0.2 rounded border border-emerald-700/50">Porto de Pedras</span>
+                    <span className="text-2xs bg-emerald-900/60 text-emerald-300 px-1.5 py-0.2 rounded border border-emerald-700/50">Habilitado</span>
                   </p>
                   <p className="text-2xs text-slate-400 truncate">Valor Aluno Ano Total para municípios vulneráveis</p>
                 </label>
@@ -1300,7 +1300,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
             </label>
 
             <span className="text-2xs bg-blue-950 text-blue-300 border border-blue-800/80 px-3 py-1.5 rounded-xl font-bold">
-              Porto de Pedras - AL
+              Rede Municipal
             </span>
           </div>
         </div>

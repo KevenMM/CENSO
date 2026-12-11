@@ -62,7 +62,7 @@ export function GestoresReportModal({
   onClose,
   schools = [],
   teachers = [],
-  municipio = 'Porto de Pedras',
+  municipio = 'Município',
   uf = 'AL',
   year = '2026',
   headerConfig

@@ -141,8 +141,8 @@ export function App() {
   const fallbackSchool: SchoolInfo = schools[0] || {
     id: 'default_school',
     nome: 'REDE MUNICIPAL DE ENSINO',
-    municipio: 'PORTO DE PEDRAS',
-    uf: 'AL',
+    municipio: headerConfig.line2 || 'Município',
+    uf: '',
     datasets: {}
   };
 
@@ -154,8 +154,8 @@ export function App() {
           ? 'REDE MUNICIPAL DE ENSINO (Todas as Escolas)'
           : `SELEÇÃO (${selectedSchools.length} Escolas)`,
         codigoInep: isAllSchools ? 'REDE_CONSOLIDADA' : 'SELECAO_ESCOLAS',
-        municipio: 'PORTO DE PEDRAS',
-        uf: 'AL',
+        municipio: headerConfig.line2 || 'Município',
+        uf: '',
         datasets: allAvailableYears.reduce<Record<string, SchoolDataset>>((acc, yr) => {
           const schoolDatasetsWithInfo = selectedSchools
             .map(s => ({ school: s, dataset: s.datasets[yr] }))
@@ -542,6 +542,7 @@ export function App() {
         onOpenCensoModal={() => setIsCensoModalOpen(true)}
         onOpenAuditReportsModal={() => setIsAuditReportsModalOpen(true)}
         onOpenFolderModal={() => setIsFolderModalOpen(true)}
+        headerConfig={headerConfig}
       />
 
       {/* Main Body Layout */}

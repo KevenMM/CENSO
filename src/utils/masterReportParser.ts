@@ -249,7 +249,7 @@ export function parseMasterReport(
       codigoInep: codInep || school?.codigoInep || '',
       nome: nomeEscola || school?.nome || 'Escola sem nome',
       apelido: school?.apelido || '',
-      municipio: (colMunicipio !== -1 ? cleanMasterCell(row[colMunicipio]) : '') || school?.municipio || 'Porto de Pedras',
+      municipio: (colMunicipio !== -1 ? cleanMasterCell(row[colMunicipio]) : '') || school?.municipio || 'Município',
       uf: (colUF !== -1 ? cleanMasterCell(row[colUF]) : '') || school?.uf || 'AL',
       telefone: (colTelefone !== -1 ? cleanMasterCell(row[colTelefone]) : '') || school?.telefone || 'Não foi informado',
       email: (colEmail !== -1 ? cleanMasterCell(row[colEmail]) : '') || school?.email || 'Não foi informado',

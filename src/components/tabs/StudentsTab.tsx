@@ -685,8 +685,8 @@ export const StudentsTab: React.FC<StudentsTabProps> = ({
     addLogo(headerConfig?.leftLogoUrl, 14);
     addLogo(headerConfig?.rightLogoUrl, rightMargin - 14);
 
-    const line1 = headerConfig?.line1 || 'ESTADO DE ALAGOAS';
-    const line2 = headerConfig?.line2 || 'PREFEITURA MUNICIPAL DE PORTO DE PEDRAS';
+    const line1 = headerConfig?.line1 || 'ESTADO / UF';
+    const line2 = headerConfig?.line2 || 'PREFEITURA MUNICIPAL';
     const line3 = headerConfig?.line3 || 'SECRETARIA MUNICIPAL DE EDUCAÇÃO';
     const line4 = headerConfig?.line4 || `CENSO ESCOLAR - ${year}`;
     const line5 =

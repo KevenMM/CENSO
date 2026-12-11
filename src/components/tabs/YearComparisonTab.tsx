@@ -190,8 +190,8 @@ export const YearComparisonTab: React.FC<YearComparisonTabProps> = ({ school, he
     doc.setFont(fontName, 'bold');
     doc.setFontSize(9.5);
     doc.setTextColor(15, 23, 42);
-    doc.text(headerConfig?.line1 || 'ESTADO DE ALAGOAS', centerX, startY, { align: 'center' });
-    doc.text(headerConfig?.line2 || 'PREFEITURA MUNICIPAL DE PORTO DE PEDRAS', centerX, startY + 4.3, { align: 'center' });
+    doc.text(headerConfig?.line1 || 'ESTADO / UF', centerX, startY, { align: 'center' });
+    doc.text(headerConfig?.line2 || 'PREFEITURA MUNICIPAL', centerX, startY + 4.3, { align: 'center' });
     doc.setFontSize(8.5);
     doc.text(headerConfig?.line3 || 'SECRETARIA MUNICIPAL DE EDUCAÇÃO', centerX, startY + 8.6, { align: 'center' });
     doc.setTextColor(30, 58, 138);

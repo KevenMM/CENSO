@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SchoolInfo } from '../types';
+import { SchoolInfo, ReportHeaderConfig } from '../types';
 import { School, Calendar, Printer, Settings, Building2, ChevronDown, ChevronLeft, ChevronRight, Search, X, CheckSquare, Square, ShieldCheck, FolderOpen } from 'lucide-react';
 import { groupAndSortSchools, getActiveSchoolIds, getSchoolDisplayName } from '../utils/schoolUtils';
 import { fixMojibake } from '../utils/csvParser';
@@ -23,6 +23,7 @@ interface NavbarProps {
   onOpenMasterImportModal?: () => void;
   onOpenAuditReportsModal?: () => void;
   onOpenFolderModal?: () => void;
+  headerConfig?: ReportHeaderConfig;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -37,6 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenMasterImportModal,
   onOpenAuditReportsModal,
   onOpenFolderModal,
+  headerConfig,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -118,9 +120,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
               <div>
                 <h1 className="text-base font-bold text-slate-900 tracking-tight leading-tight">
-                  Analisador de Relatórios Escolares
+                  CENSO — Analisador de Relatórios Escolares
                 </h1>
-                <p className="text-xs text-slate-500 font-medium">Porto de Pedras / AL</p>
+                <p className="text-xs text-slate-500 font-medium">{headerConfig?.line2 || 'Gestão Educacional Municipal'}</p>
               </div>
             </div>
           </div>

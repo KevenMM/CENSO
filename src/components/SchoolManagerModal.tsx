@@ -19,7 +19,7 @@ export const SchoolManagerModal: React.FC<SchoolManagerModalProps> = ({
   const [nome, setNome] = useState('');
   const [apelido, setApelido] = useState('');
   const [codigoInep, setCodigoInep] = useState('');
-  const [municipio, setMunicipio] = useState('Porto de Pedras');
+  const [municipio, setMunicipio] = useState('');
   const [uf, setUf] = useState('AL');
   const [year, setYear] = useState(defaultYear || '2026');
 
@@ -41,7 +41,7 @@ export const SchoolManagerModal: React.FC<SchoolManagerModalProps> = ({
       codigoInep: codigoInep.trim(),
       nome: nome.trim().toUpperCase(),
       apelido: apelido.trim() || undefined,
-      municipio: municipio.trim() || 'Porto de Pedras',
+      municipio: municipio.trim() || 'Município',
       uf: uf.trim().toUpperCase() || 'AL',
       situacaoFuncionamento: 'Em atividade',
       situacaoFechamento: 'Aberta',
@@ -65,7 +65,7 @@ export const SchoolManagerModal: React.FC<SchoolManagerModalProps> = ({
     setNome('');
     setApelido('');
     setCodigoInep('');
-    setMunicipio('Porto de Pedras');
+    setMunicipio('');
     setUf('AL');
     onClose();
   };
@@ -86,7 +86,7 @@ export const SchoolManagerModal: React.FC<SchoolManagerModalProps> = ({
           </div>
           <div>
             <h2 className="text-base font-bold text-slate-900">Cadastrar Nova Escola</h2>
-            <p className="text-xs text-slate-500">Município de Porto de Pedras - AL</p>
+            <p className="text-xs text-slate-500">Cadastro de Unidade Escolar</p>
           </div>
         </div>
 
@@ -156,7 +156,7 @@ export const SchoolManagerModal: React.FC<SchoolManagerModalProps> = ({
                 type="text"
                 value={municipio}
                 onChange={(e) => setMunicipio(e.target.value)}
-                placeholder="Porto de Pedras"
+                placeholder="Ex: Nome do Município"
                 className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-500"
               />
             </div>

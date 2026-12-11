@@ -125,7 +125,7 @@ export const OfficialStageModalitiesPanel: React.FC<OfficialStageModalitiesPanel
       doc.setFont(fontName, 'bold');
       doc.setFontSize(9);
       doc.setTextColor(15, 23, 42);
-      doc.text(headerConfig.line1 || 'ESTADO DE ALAGOAS', 105, startY, { align: 'center' });
+      doc.text(headerConfig.line1 || 'ESTADO / UF', 105, startY, { align: 'center' });
       doc.text(headerConfig.line2 || 'PREFEITURA MUNICIPAL', 105, startY + 4.2, { align: 'center' });
       doc.setFontSize(8.5);
       doc.text(headerConfig.line3 || 'SECRETARIA MUNICIPAL DE EDUCAÇÃO', 105, startY + 8.4, { align: 'center' });

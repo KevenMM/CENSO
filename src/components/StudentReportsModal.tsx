@@ -185,8 +185,8 @@ export const StudentReportsModal: React.FC<StudentReportsModalProps> = ({
     const rightMargin = pageWidth - 14;
 
     const defaultLine5 = `${effectiveSchoolName}${effectiveSchoolInep ? ` (INEP: ${effectiveSchoolInep})` : ''}`;
-    const line1 = headerConfig?.line1 || 'ESTADO DE ALAGOAS';
-    const line2 = headerConfig?.line2 || 'PREFEITURA MUNICIPAL DE PORTO DE PEDRAS';
+    const line1 = headerConfig?.line1 || 'ESTADO / UF';
+    const line2 = headerConfig?.line2 || 'PREFEITURA MUNICIPAL';
     const line3 = headerConfig?.line3 || 'SECRETARIA MUNICIPAL DE EDUCAÇÃO';
     const line4 = headerConfig?.line4 || `CENSO ESCOLAR - ${year}`;
     const line5 =

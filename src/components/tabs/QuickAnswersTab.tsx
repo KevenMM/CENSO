@@ -314,8 +314,8 @@ export const QuickAnswersTab: React.FC<QuickAnswersTabProps> = ({
     const baseSize = cfg?.fontSize === '12' ? 11 : cfg?.fontSize === '10' ? 9 : 10;
 
     const ctx = resolveContextSchoolHeader(recordsForContext || students, schoolName);
-    const line1 = cfg?.line1 || 'ESTADO DE ALAGOAS';
-    const line2 = cfg?.line2 || 'PREFEITURA MUNICIPAL DE PORTO DE PEDRAS';
+    const line1 = cfg?.line1 || 'ESTADO / UF';
+    const line2 = cfg?.line2 || 'PREFEITURA MUNICIPAL';
     const line3 = cfg?.line3 || 'SECRETARIA MUNICIPAL DE EDUCAÇÃO';
     const line4 = cfg?.line4 || `CENSO ESCOLAR - ${year}`;
     const line5 = (cfg?.line5 || '').trim()
@@ -1519,7 +1519,7 @@ ${integralStudents.map((s, i) => `${i + 1}. ${integralCtx.isMultiSchool ? `[${s.
                   type="text"
                   value={draftHeader.line1}
                   onChange={(e) => setDraftHeader(prev => ({ ...prev, line1: e.target.value }))}
-                  placeholder="ESTADO DE ALAGOAS"
+                  placeholder="ESTADO / UF"
                   className="w-full px-3 py-1.5 border border-slate-300 rounded-xl font-bold uppercase text-xs"
                 />
               </div>
@@ -1530,7 +1530,7 @@ ${integralStudents.map((s, i) => `${i + 1}. ${integralCtx.isMultiSchool ? `[${s.
                   type="text"
                   value={draftHeader.line2}
                   onChange={(e) => setDraftHeader(prev => ({ ...prev, line2: e.target.value }))}
-                  placeholder="PREFEITURA MUNICIPAL DE PORTO DE PEDRAS"
+                  placeholder="PREFEITURA MUNICIPAL"
                   className="w-full px-3 py-1.5 border border-slate-300 rounded-xl font-bold uppercase text-xs"
                 />
               </div>
