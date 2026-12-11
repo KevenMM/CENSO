@@ -943,7 +943,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
       )}
 
       {/* Interactive Simulator: Optimizing FUNDEB Revenues */}
-      <div className="bg-white border border-indigo-800/80 rounded-2xl p-6 text-white shadow-xs">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 text-slate-900 shadow-xs">
         <div className="flex items-center justify-between cursor-pointer" onClick={() => setShowSimulator(!showSimulator)}>
           <div className="flex items-center space-x-3">
             <div className="p-2 bg-purple-500/20 border border-purple-500/40 rounded-xl text-purple-300 shrink-0">

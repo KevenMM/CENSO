@@ -471,7 +471,7 @@ export const AuditTab: React.FC<AuditTabProps> = ({
               </span>
             </div>
             <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              Verificação inteligente de inconsistências em <strong className="text-white font-semibold">{dataset.students.length} alunos</strong>, <strong className="text-white font-semibold">{dataset.teachers.length} docentes</strong> e <strong className="text-white font-semibold">{dataset.classes.length} turmas</strong> de <strong className="text-blue-700 font-semibold">{schoolName}</strong>.
+              Verificação inteligente de inconsistências em <strong className="text-slate-900 font-semibold">{dataset.students.length} alunos</strong>, <strong className="text-slate-900 font-semibold">{dataset.teachers.length} docentes</strong> e <strong className="text-slate-900 font-semibold">{dataset.classes.length} turmas</strong> de <strong className="text-blue-700 font-semibold">{schoolName}</strong>.
             </p>
           </div>
         </div>
