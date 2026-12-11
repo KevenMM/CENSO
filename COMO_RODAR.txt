@@ -1,0 +1,22 @@
+===================================================
+COMO EXECUTAR E TESTAR O SISTEMA NO SEU COMPUTADOR
+===================================================
+
+1. PRÉ-REQUISITO:
+   - Ter o Node.js instalado no computador.
+   - Caso não tenha, baixe gratuitamente em: https://nodejs.org
+
+2. NO WINDOWS:
+   - Basta dar 2 cliques no arquivo "iniciar.bat".
+   - O arquivo irá instalar as dependências na primeira vez e abrir o navegador automaticamente no endereço: http://localhost:3000
+
+3. NO LINUX OU MAC:
+   - Abra o terminal na pasta e execute: ./iniciar.sh
+   - Ou execute:
+     npm install
+     npm run dev
+
+4. UTILIZAÇÃO:
+   - Carregue seu arquivo de exportação em TXT do Censo Escolar na aba "Importação".
+   - Navegue pelas abas "Alunos", "Auditoria", "Relatórios Burocráticos", "Turmas" e "Docentes".
+   - Emita os relatórios em PDF, Excel (.xlsx) e CSV.

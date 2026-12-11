@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CENSO — Analisador de Relatórios Escolares</title>
+    <meta name="description" content="Sistema offline para gestão por escola, importação de CSV/Excel, cruzamento de dados e relatórios estatísticos/analíticos sem duplicidade de contagem de alunos." />
+    <meta property="og:title" content="CENSO — Analisador de Relatórios Escolares" />
+    <meta property="og:description" content="Sistema offline para gestão por escola, importação de CSV/Excel, cruzamento de dados e relatórios estatísticos/analíticos sem duplicidade de contagem de alunos." />
+    <link rel="icon" type="image/svg+xml" href="/pwa-192x192.svg" />
+    <meta name="theme-color" content="#0f172a" />
+  </head>
+  <body style="margin:0;background-color:#020617;color:#f1f5f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
+    <div id="root">
+      <div id="boot-loader" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
+        <div style="font-size:16px;font-weight:700;color:#e2e8f0;margin-bottom:8px;">
+          Carregando Analisador de Relatórios Escolares...
+        </div>
+        <div id="boot-status" style="font-size:13px;color:#94a3b8;max-width:460px;line-height:1.5;">
+          Aguarde alguns segundos na primeira inicialização.
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        if (isLocal && 'serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            var hadOldSw = false;
+            regs.forEach(function (reg) {
+              if (reg.active && reg.active.scriptURL && reg.active.scriptURL.indexOf('/sw.js') !== -1) {
+                hadOldSw = true;
+              }
+              reg.unregister();
+            });
+            if ('caches' in window) {
+              caches.keys().then(function (keys) {
+                keys.forEach(function (k) { caches.delete(k); });
+              });
+            }
+            if (hadOldSw && !sessionStorage.getItem('sw_cleaned_once')) {
+              sessionStorage.setItem('sw_cleaned_once', '1');
+              location.reload();
+            }
+          }).catch(function () {});
+        }
+
+        function showBootError(msg) {
+          var statusEl = document.getElementById('boot-status');
+          if (statusEl) {
+            statusEl.style.color = '#fda4af';
+            statusEl.innerHTML =
+              'Ocorreu uma falha ao iniciar a interface: <strong>' +
+              String(msg).replace(/</g, '&lt;') +
+              '</strong><br/><br/>Tente recarregar a página (F5) ou limpar o cache do navegador.';
+          }
+        }
+
+        window.addEventListener('error', function (evt) {
+          if (document.getElementById('boot-loader')) {
+            showBootError(evt.message || 'Erro de script ao carregar módulos');
+          }
+        });
+        window.addEventListener('unhandledrejection', function (evt) {
+          if (document.getElementById('boot-loader')) {
+            var reason = evt.reason && (evt.reason.message || evt.reason);
+            showBootError(reason || 'Erro inesperado durante inicialização');
+          }
+        });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
