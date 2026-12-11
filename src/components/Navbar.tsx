@@ -112,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="bg-white text-slate-800 border-b border-slate-200 sticky top-0 z-30 shadow-xs">
       <div className="w-full px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16 gap-3">
+        <div className="flex flex-wrap items-center justify-between min-h-16 py-2 gap-2.5">
           
           {/* Left: Mobile Menu + School & Year Controls */}
           <div className="flex items-center gap-2.5 min-w-0">
@@ -150,7 +150,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 title="Clique para escolher quais escolas deseja analisar"
               >
                 <Building2 className={`w-4 h-4 ${isAllSelected ? 'text-blue-600' : 'text-purple-600'}`} />
-                <span className="max-w-[140px] xl:max-w-[175px] truncate font-bold">
+                <span className="max-w-[125px] xl:max-w-[175px] truncate font-bold">
                   {getButtonLabel()}
                 </span>
                 <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
@@ -565,7 +565,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 transition-colors cursor-pointer"
               >
                 <Building2 className="w-3.5 h-3.5 text-blue-600" />
-                <span className="hidden md:inline">Escolas</span>
+                <span className="hidden 2xl:inline">Escolas</span>
                 <span className="text-[11px] font-bold bg-slate-100 text-slate-700 px-1.5 py-0.2 rounded-md tabular-nums">
                   {schools.length}
                 </span>
@@ -580,7 +580,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
               >
                 <FolderOpen className="w-3.5 h-3.5 text-blue-100" />
-                <span className="hidden sm:inline">Importar Pastas</span>
+                <span className="hidden sm:inline">Importar<span className="hidden 2xl:inline"> Pastas</span></span>
               </button>
             )}
 
@@ -592,7 +592,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Settings className="w-3.5 h-3.5 text-slate-300" />
-                <span className="hidden sm:inline">Configurações</span>
+                <span className="hidden xl:inline">Configurações</span>
               </button>
             )}
           </div>

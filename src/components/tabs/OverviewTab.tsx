@@ -701,17 +701,15 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
       
       {/* Header Banner */}
       <div className="bg-white border border-slate-200 rounded-2xl p-5 text-slate-800 shadow-xs relative overflow-hidden space-y-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-          <div className="flex items-center space-x-3">
+        <div className="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div className="flex items-center space-x-3 min-w-0">
             <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl border border-blue-100 shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <h2 className="text-lg font-extrabold text-slate-900 tracking-tight">
-                  {schoolName.startsWith('SELEÇÃO ') ? schoolName.replace('SELEÇÃO ', '') : schoolName} - Censo Escolar {dataset.year}
-                </h2>
-              </div>
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-snug">
+                {schoolName.startsWith('SELEÇÃO ') ? schoolName.replace('SELEÇÃO ', '') : schoolName} — Censo Escolar {dataset.year}
+              </h2>
             </div>
           </div>
 
@@ -730,7 +728,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                 );
               }
             }}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-extrabold flex items-center space-x-1.5 shrink-0 cursor-pointer hover:shadow-xs transition-all ${
+            className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 cursor-pointer hover:shadow-xs transition-all max-w-full ${
               saebInfo.isSaebYear 
                 ? 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200' 
                 : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border-indigo-200'
