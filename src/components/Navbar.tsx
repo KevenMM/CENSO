@@ -24,6 +24,7 @@ interface NavbarProps {
   onOpenAuditReportsModal?: () => void;
   onOpenFolderModal?: () => void;
   onOpenMobileMenu?: () => void;
+  onOpenCommandPalette?: () => void;
   headerConfig?: ReportHeaderConfig;
 }
 
@@ -40,6 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAuditReportsModal,
   onOpenFolderModal,
   onOpenMobileMenu,
+  onOpenCommandPalette,
   headerConfig,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -534,6 +536,19 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Right: Action Controls */}
           <div className="flex items-center gap-1.5 shrink-0">
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                title="Busca rápida (Ctrl+K)"
+                className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200/80 text-slate-600 px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-200 transition-colors cursor-pointer"
+              >
+                <Search className="w-3.5 h-3.5 text-slate-500" />
+                <kbd className="hidden 2xl:inline text-[10px] font-semibold bg-white px-1.5 py-0.2 rounded border border-slate-200 text-slate-500">
+                  Ctrl+K
+                </kbd>
+              </button>
+            )}
 
             {/* Relatório Impresso Button */}
             <button

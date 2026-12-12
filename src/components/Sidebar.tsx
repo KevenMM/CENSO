@@ -27,6 +27,7 @@ interface SidebarProps {
   studentsCount: number;
   teachersLabel: string;
   classesCount: number;
+  auditAlertsCount?: number;
   municipalityLabel?: string;
 }
 
@@ -53,6 +54,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   studentsCount,
   teachersLabel,
   classesCount,
+  auditAlertsCount,
   municipalityLabel,
 }) => {
   const groups: NavGroup[] = [
@@ -84,7 +86,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
     {
       title: 'Conformidade',
       items: [
-        { id: 'audit', label: 'Auditoria & Alertas', icon: ShieldAlert, accent: 'red' },
+        {
+          id: 'audit',
+          label: 'Auditoria & Alertas',
+          icon: ShieldAlert,
+          accent: 'red',
+          badge: auditAlertsCount !== undefined && auditAlertsCount > 0 ? auditAlertsCount : undefined,
+        },
       ],
     },
   ];

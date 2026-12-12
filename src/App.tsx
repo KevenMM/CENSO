@@ -1,9 +1,12 @@
-import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useRef, useMemo, Suspense, lazy } from 'react';
 import { SchoolInfo, SchoolDataset, StudentRecord, ReportHeaderConfig, ActiveTab } from './types';
 import { loadSchoolsFromStorage, saveSchoolsToStorage, resetToDefaultData, resetToCenso32Schools, clearAllData, loadHeaderConfigFromStorage, saveHeaderConfigToStorage } from './utils/storage';
 import { getActiveSchoolIds, getSchoolStatusCategory, getSchoolDisplayName } from './utils/schoolUtils';
+import { runDatasetAudit } from './utils/auditChecker';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
+import { CommandPalette } from './components/CommandPalette';
+import { ToastContainer, ToastItem } from './components/ToastContainer';
 import { SchoolManagerModal } from './components/SchoolManagerModal';
 import { FileImportModal } from './components/FileImportModal';
 import { DEFAULT_HEADER_CONFIG } from './components/ReportHeaderConfigModal';
@@ -63,6 +66,56 @@ export function App() {
     typeof window !== 'undefined' ? window.innerWidth < 1280 : false
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+
+  const addToast = (title: string, description?: string, type: ToastItem['type'] = 'success') => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    setToasts((prev) => [...prev.slice(-3), { id, title, description, type }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 4200);
+  };
+
+  const dismissToast = (id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  };
+
+  // Global keyboard shortcuts: Ctrl+K / Cmd+K for Command Palette, Escape to close open modals
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCommandPaletteOpen((prev) => !prev);
+        return;
+      }
+      if (e.key === 'Escape') {
+        if (isCommandPaletteOpen) setIsCommandPaletteOpen(false);
+        else if (selectedStudentForDetail) setSelectedStudentForDetail(null);
+        else if (isPrintModalOpen) setIsPrintModalOpen(false);
+        else if (isAuditReportsModalOpen) setIsAuditReportsModalOpen(false);
+        else if (isFolderModalOpen) setIsFolderModalOpen(false);
+        else if (isMasterImportModalOpen) setIsMasterImportModalOpen(false);
+        else if (isImportModalOpen) setIsImportModalOpen(false);
+        else if (isCensoModalOpen) setIsCensoModalOpen(false);
+        else if (isSchoolModalOpen) setIsSchoolModalOpen(false);
+        else if (isConfigModalOpen) setIsConfigModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    isCommandPaletteOpen,
+    selectedStudentForDetail,
+    isPrintModalOpen,
+    isAuditReportsModalOpen,
+    isFolderModalOpen,
+    isMasterImportModalOpen,
+    isImportModalOpen,
+    isCensoModalOpen,
+    isSchoolModalOpen,
+    isConfigModalOpen,
+  ]);
 
   // Initialize schools and header config from storage on mount
   useEffect(() => {
@@ -540,6 +593,25 @@ export function App() {
     return schoolCount > uniqueCount ? `${schoolCount}/${uniqueCount}` : String(uniqueCount);
   })();
 
+  const auditAlertsCount = useMemo(() => {
+    if (!currentDataset) return 0;
+    return runDatasetAudit(currentDataset).totalAlerts;
+  }, [currentDataset]);
+
+  const activeTabLabelMap: Partial<Record<ActiveTab, string>> = {
+    overview: 'Visão Geral',
+    students: 'Alunos',
+    teachers: 'Corpo Docente',
+    classes: 'Turmas',
+    integral: 'Tempo Integral (35h+)',
+    complementar: 'Ativ. Complementar',
+    weighted: 'FUNDEB & Ponderadas',
+    crosstab: 'Cruzador de Dados',
+    quickanswers: 'Relatórios Burocracia',
+    comparison: 'Comparar Anos',
+    audit: 'Auditoria & Alertas',
+  };
+
   return (
     <div className="min-h-screen bg-[#F5F6F8] text-slate-900 flex font-sans selection:bg-blue-600 selection:text-white">
       
@@ -554,6 +626,7 @@ export function App() {
         studentsCount={currentDataset?.students.length || 0}
         teachersLabel={teacherBadgeLabel}
         classesCount={currentDataset?.classes.length || 0}
+        auditAlertsCount={auditAlertsCount}
         municipalityLabel={headerConfig?.line2 || 'Gestão Educacional'}
       />
 
@@ -571,6 +644,7 @@ export function App() {
           onOpenAuditReportsModal={() => setIsAuditReportsModalOpen(true)}
           onOpenFolderModal={() => setIsFolderModalOpen(true)}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
           headerConfig={headerConfig}
         />
 
@@ -659,6 +733,29 @@ export function App() {
           </div>
         ) : (
           <>
+
+        {/* Contextual Breadcrumbs */}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 min-w-0">
+            <span className="font-semibold text-slate-700">CENSO</span>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <span className="truncate max-w-[240px] sm:max-w-[360px]">
+              {getSchoolDisplayName(currentSchool)}
+            </span>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <span className="tabular-nums font-medium text-slate-600">{selectedYear}</span>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <span className="font-semibold text-blue-700">{activeTabLabelMap[activeTab]}</span>
+          </nav>
+          <button
+            type="button"
+            onClick={() => setIsCommandPaletteOpen(true)}
+            className="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-slate-700 transition cursor-pointer"
+          >
+            <span>Busca rápida</span>
+            <kbd className="px-1.5 py-0.2 bg-white border border-slate-200 rounded text-[10px] font-semibold text-slate-500">Ctrl+K</kbd>
+          </button>
+        </div>
 
         {/* Tab Content Display */}
         {currentDataset ? (
@@ -945,6 +1042,28 @@ export function App() {
         headerConfig={headerConfig}
       />
       </Suspense>
+
+      <CommandPalette
+        isOpen={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        schools={schools}
+        onSelectTab={(tab) => setActiveTab(tab)}
+        onSelectSchool={(id) => {
+          handleSelectSchoolIds([id]);
+          addToast('Escola selecionada', schools.find((s) => s.id === id)?.nome, 'info');
+        }}
+        onSelectAllSchools={() => {
+          handleSelectSchoolIds(schools.map((s) => s.id));
+          addToast('Rede completa selecionada', `${schools.length} escolas consolidadas`, 'info');
+        }}
+        onOpenFolderModal={() => setIsFolderModalOpen(true)}
+        onOpenPrintModal={() => setIsPrintModalOpen(true)}
+        onOpenAuditReportsModal={() => setIsAuditReportsModalOpen(true)}
+        onOpenCensoModal={() => setIsCensoModalOpen(true)}
+        onOpenConfigModal={() => setIsConfigModalOpen(true)}
+      />
+
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white py-3.5 text-xs text-slate-500">
