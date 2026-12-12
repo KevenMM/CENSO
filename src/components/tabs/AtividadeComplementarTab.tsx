@@ -524,14 +524,14 @@ export const AtividadeComplementarTab: React.FC<AtividadeComplementarTabProps> =
                 analysis.complementarInclusionStudents
               )
             }
-            className="p-3.5 bg-purple-50/80 hover:bg-purple-100/80 border border-purple-200 rounded-2xl cursor-pointer transition-all"
+            className="p-3.5 bg-slate-50/80 hover:bg-purple-100/80 border border-slate-200 rounded-2xl cursor-pointer transition-all"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-purple-900 uppercase">Inclusão</span>
+              <span className="text-[11px] font-bold text-slate-900 uppercase">Inclusão</span>
               <HeartHandshake className="w-4 h-4 text-purple-600" />
             </div>
-            <p className="text-2xl font-black text-purple-800 mt-1">{analysis.complementarInclusionStudents.length}</p>
-            <p className="text-[10px] font-semibold text-purple-700 mt-0.5">
+            <p className="text-2xl font-black text-slate-800 mt-1">{analysis.complementarInclusionStudents.length}</p>
+            <p className="text-[10px] font-semibold text-blue-700 mt-0.5">
               Atendidos no contraturno
             </p>
           </div>

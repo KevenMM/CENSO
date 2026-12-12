@@ -1,31 +1,33 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { SchoolInfo, SchoolDataset, StudentRecord, ReportHeaderConfig, ActiveTab } from './types';
 import { loadSchoolsFromStorage, saveSchoolsToStorage, resetToDefaultData, resetToCenso32Schools, clearAllData, loadHeaderConfigFromStorage, saveHeaderConfigToStorage } from './utils/storage';
 import { getActiveSchoolIds, getSchoolStatusCategory, getSchoolDisplayName } from './utils/schoolUtils';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { SchoolManagerModal } from './components/SchoolManagerModal';
-import { CensoSchoolsManagerModal } from './components/CensoSchoolsManagerModal';
 import { FileImportModal } from './components/FileImportModal';
-import { MasterReportImportModal } from './components/MasterReportImportModal';
-import { FolderImportModal } from './components/FolderImportModal';
-import { StudentDetailModal } from './components/StudentDetailModal';
-import { PrintReportModal } from './components/PrintReportModal';
-import { CensoAuditReportsModal } from './components/CensoAuditReportsModal';
-import { SettingsModal } from './components/SettingsModal';
 import { DEFAULT_HEADER_CONFIG } from './components/ReportHeaderConfigModal';
+import type { AuditDatasetChangeMeta } from './components/tabs/AuditTab';
 
-import { OverviewTab } from './components/tabs/OverviewTab';
-import { StudentsTab } from './components/tabs/StudentsTab';
-import { TeachersTab } from './components/tabs/TeachersTab';
-import { ClassesTab } from './components/tabs/ClassesTab';
-import { IntegralTab } from './components/tabs/IntegralTab';
-import { AtividadeComplementarTab } from './components/tabs/AtividadeComplementarTab';
-import { CrossTabulationTab } from './components/tabs/CrossTabulationTab';
-import { QuickAnswersTab } from './components/tabs/QuickAnswersTab';
-import { YearComparisonTab } from './components/tabs/YearComparisonTab';
-import { AuditTab, AuditDatasetChangeMeta } from './components/tabs/AuditTab';
-import { WeightedTab } from './components/tabs/WeightedTab';
+const CensoSchoolsManagerModal = lazy(() => import('./components/CensoSchoolsManagerModal').then(m => ({ default: m.CensoSchoolsManagerModal })));
+const MasterReportImportModal = lazy(() => import('./components/MasterReportImportModal').then(m => ({ default: m.MasterReportImportModal })));
+const FolderImportModal = lazy(() => import('./components/FolderImportModal').then(m => ({ default: m.FolderImportModal })));
+const StudentDetailModal = lazy(() => import('./components/StudentDetailModal').then(m => ({ default: m.StudentDetailModal })));
+const PrintReportModal = lazy(() => import('./components/PrintReportModal').then(m => ({ default: m.PrintReportModal })));
+const CensoAuditReportsModal = lazy(() => import('./components/CensoAuditReportsModal').then(m => ({ default: m.CensoAuditReportsModal })));
+const SettingsModal = lazy(() => import('./components/SettingsModal').then(m => ({ default: m.SettingsModal })));
+
+const OverviewTab = lazy(() => import('./components/tabs/OverviewTab').then(m => ({ default: m.OverviewTab })));
+const StudentsTab = lazy(() => import('./components/tabs/StudentsTab').then(m => ({ default: m.StudentsTab })));
+const TeachersTab = lazy(() => import('./components/tabs/TeachersTab').then(m => ({ default: m.TeachersTab })));
+const ClassesTab = lazy(() => import('./components/tabs/ClassesTab').then(m => ({ default: m.ClassesTab })));
+const IntegralTab = lazy(() => import('./components/tabs/IntegralTab').then(m => ({ default: m.IntegralTab })));
+const AtividadeComplementarTab = lazy(() => import('./components/tabs/AtividadeComplementarTab').then(m => ({ default: m.AtividadeComplementarTab })));
+const CrossTabulationTab = lazy(() => import('./components/tabs/CrossTabulationTab').then(m => ({ default: m.CrossTabulationTab })));
+const QuickAnswersTab = lazy(() => import('./components/tabs/QuickAnswersTab').then(m => ({ default: m.QuickAnswersTab })));
+const YearComparisonTab = lazy(() => import('./components/tabs/YearComparisonTab').then(m => ({ default: m.YearComparisonTab })));
+const AuditTab = lazy(() => import('./components/tabs/AuditTab').then(m => ({ default: m.AuditTab })));
+const WeightedTab = lazy(() => import('./components/tabs/WeightedTab').then(m => ({ default: m.WeightedTab })));
 import { getDeduplicatedTeachers } from './utils/teacherSubjectUtils';
 import { fixMojibakeDeep } from './utils/csvParser';
 
@@ -57,7 +59,9 @@ export function App() {
   const [isConfigModalOpen, setIsConfigModalOpen] = useState(false);
   const [selectedStudentForDetail, setSelectedStudentForDetail] = useState<StudentRecord | null>(null);
   const [headerConfig, setHeaderConfig] = useState<ReportHeaderConfig>(DEFAULT_HEADER_CONFIG);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1280 : false
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Initialize schools and header config from storage on mount
@@ -658,7 +662,18 @@ export function App() {
 
         {/* Tab Content Display */}
         {currentDataset ? (
-          <>
+          <Suspense
+            fallback={
+              <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4 animate-pulse">
+                <div className="h-6 bg-slate-200 rounded w-1/3" />
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="h-28 bg-slate-100 rounded-xl" />
+                  <div className="h-28 bg-slate-100 rounded-xl" />
+                  <div className="h-28 bg-slate-100 rounded-xl" />
+                </div>
+              </div>
+            }
+          >
             {activeTab === 'overview' && (
               <OverviewTab 
                 dataset={currentDataset} 
@@ -775,7 +790,7 @@ export function App() {
                 onOpenAuditReportsModal={() => setIsAuditReportsModalOpen(true)}
               />
             )}
-          </>
+          </Suspense>
         ) : (
           <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-4 shadow-xs">
             <Upload className="w-10 h-10 text-slate-400 mx-auto" />
@@ -799,6 +814,7 @@ export function App() {
       </main>
 
       {/* Modals */}
+      <Suspense fallback={null}>
       <CensoSchoolsManagerModal
         isOpen={isCensoModalOpen}
         schools={schools}
@@ -928,6 +944,7 @@ export function App() {
         currentSchool={currentSchool}
         headerConfig={headerConfig}
       />
+      </Suspense>
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white py-3.5 text-xs text-slate-500">

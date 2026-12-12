@@ -1652,14 +1652,14 @@ ${integralStudents.map((s, i) => `${i + 1}. ${integralCtx.isMultiSchool ? `[${s.
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         
         {/* Card 1: AEE / Inclusão */}
-        <div className="bg-white border border-purple-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-xs transition-shadow">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 text-slate-800 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-xs transition-shadow">
           <div>
             <div className="flex items-center justify-between border-b border-purple-100 pb-3">
               <div className="flex items-center space-x-2">
                 <HeartHandshake className="w-5 h-5 text-purple-600" />
                 <h3 className="text-sm font-extrabold text-slate-900">1. Quadro de Educação Especial e AEE</h3>
               </div>
-              <span className="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-md border border-purple-200">
+              <span className="text-xs font-bold text-blue-700 bg-slate-50 px-2.5 py-0.5 rounded-md border border-slate-200">
                 {aeeStudents.length} alunos
               </span>
             </div>

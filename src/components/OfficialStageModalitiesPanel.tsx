@@ -261,12 +261,12 @@ export const OfficialStageModalitiesPanel: React.FC<OfficialStageModalitiesPanel
         stu: 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600'
       },
       violet: {
-        cls: 'bg-violet-50 hover:bg-violet-100 text-violet-800 border-violet-200',
-        stu: 'bg-violet-600 hover:bg-violet-700 text-white border-violet-600'
+        cls: 'bg-slate-50 hover:bg-violet-100 text-slate-800 border-slate-200',
+        stu: 'bg-blue-600 hover:bg-blue-700 text-white border-violet-600'
       },
       purple: {
-        cls: 'bg-purple-50 hover:bg-purple-100 text-purple-800 border-purple-200',
-        stu: 'bg-purple-600 hover:bg-purple-700 text-white border-purple-600'
+        cls: 'bg-slate-50 hover:bg-purple-100 text-slate-800 border-slate-200',
+        stu: 'bg-blue-600 hover:bg-blue-700 text-white border-purple-600'
       },
       amber: {
         cls: 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200',
@@ -817,10 +817,10 @@ export const OfficialStageModalitiesPanel: React.FC<OfficialStageModalitiesPanel
               </div>
 
               {/* BLOCK 4: ATIVIDADE COMPLEMENTAR */}
-              <div className="bg-violet-50/50 border border-violet-200/90 rounded-2xl p-4 space-y-3">
-                <div className="flex items-center justify-between border-b border-violet-200/80 pb-2.5">
+              <div className="bg-slate-50/50 border border-slate-200/90 rounded-2xl p-4 space-y-3">
+                <div className="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <div className="p-1.5 bg-violet-100 text-violet-700 rounded-lg">
+                    <div className="p-1.5 bg-violet-100 text-blue-700 rounded-lg">
                       <Puzzle className="w-4 h-4" />
                     </div>
                     <div>
@@ -856,11 +856,11 @@ export const OfficialStageModalitiesPanel: React.FC<OfficialStageModalitiesPanel
             </div>
 
             {/* Right Column: BLOCK 5: EDUCAÇÃO ESPECIAL & INCLUSÃO */}
-            <div className="bg-purple-50/50 border border-purple-200/90 rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+            <div className="bg-slate-50/50 border border-slate-200/90 rounded-2xl p-4 space-y-3 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="flex items-center justify-between border-b border-purple-200/80 pb-2.5">
+                <div className="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <div className="p-1.5 bg-purple-100 text-purple-700 rounded-lg">
+                    <div className="p-1.5 bg-purple-100 text-blue-700 rounded-lg">
                       <HeartHandshake className="w-4 h-4" />
                     </div>
                     <div>
@@ -893,7 +893,7 @@ export const OfficialStageModalitiesPanel: React.FC<OfficialStageModalitiesPanel
                                 summary.exclusiveAeeStudents
                               )
                             }
-                            className="ml-1.5 text-purple-700 font-extrabold underline hover:text-purple-900 cursor-pointer"
+                            className="ml-1.5 text-blue-700 font-extrabold underline hover:text-slate-900 cursor-pointer"
                           >
                             ({summary.exclusiveAeeCount} apenas no AEE)
                           </button>
@@ -913,7 +913,7 @@ export const OfficialStageModalitiesPanel: React.FC<OfficialStageModalitiesPanel
                 </div>
 
                 {/* Sub-box B: Alunos Educação Especial vs Só PCD vs Transtornos vs Total Inclusão */}
-                <div className="bg-white border border-purple-200 rounded-xl p-3 space-y-2 shadow-2xs">
+                <div className="bg-white border border-slate-200 rounded-xl p-3 space-y-2 shadow-2xs">
                   <div className="flex items-center justify-between text-xs pl-2 border-l-2 border-blue-600">
                     <div>
                       <span className="font-extrabold text-blue-950">Alunos Educação Especial (Critério Censo)</span>
@@ -938,12 +938,12 @@ export const OfficialStageModalitiesPanel: React.FC<OfficialStageModalitiesPanel
                     {renderMetricBadges(summary.alunosTranstornos, 'indigo', true)}
                   </div>
 
-                  <div className="flex items-center justify-between text-xs bg-purple-50/90 p-2.5 rounded-lg border border-purple-200 mt-1">
+                  <div className="flex items-center justify-between text-xs bg-slate-50/90 p-2.5 rounded-lg border border-slate-200 mt-1">
                     <div>
                       <span className="font-black text-purple-950 uppercase text-[11px]">
                         Inclusão Geral (Total Único)
                       </span>
-                      <span className="block text-[10px] text-purple-700 font-semibold">
+                      <span className="block text-[10px] text-blue-700 font-semibold">
                         {summary.alunosSoPcdSemTranstorno.students.length} Só PCD + {summary.alunosTranstornos.students.length} Transtornos = {summary.alunosInclusaoGeralTotal.students.length} Geral
                       </span>
                     </div>
@@ -994,7 +994,7 @@ export const OfficialStageModalitiesPanel: React.FC<OfficialStageModalitiesPanel
                             ? 'bg-blue-50 text-blue-800 border border-blue-200'
                             : row.periodo === 'TOTAL'
                             ? 'bg-slate-800 text-white'
-                            : 'bg-purple-50 text-purple-800 border border-purple-200'
+                            : 'bg-slate-50 text-slate-800 border border-slate-200'
                         }`}
                       >
                         {row.periodo}
@@ -1151,7 +1151,7 @@ export const OfficialStageModalitiesPanel: React.FC<OfficialStageModalitiesPanel
                             ? 'bg-emerald-100 text-emerald-900'
                             : row.periodo === 'PARCIAL'
                             ? 'bg-slate-100 text-slate-800'
-                            : 'bg-purple-100 text-purple-900'
+                            : 'bg-purple-100 text-slate-900'
                         }`}
                       >
                         {row.periodo}

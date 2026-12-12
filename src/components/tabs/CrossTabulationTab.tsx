@@ -552,7 +552,7 @@ export const CrossTabulationTab: React.FC<CrossTabulationTabProps> = ({
           </button>
           <button
             onClick={() => applyPreset('autismo_aee')}
-            className="px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-semibold border border-purple-200 transition-colors cursor-pointer"
+            className="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-purple-100 text-slate-800 text-xs font-semibold border border-slate-200 transition-colors cursor-pointer"
           >
             Autismo + AEE
           </button>
@@ -884,8 +884,8 @@ export const CrossTabulationTab: React.FC<CrossTabulationTabProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-purple-700 mb-1">Atendimento AEE?</label>
-              <select value={alunoAEE} onChange={(e) => setAlunoAEE(e.target.value)} className="w-full bg-purple-50/50 border border-purple-200 rounded-lg p-2 text-purple-950 font-semibold">
+              <label className="block text-[11px] font-semibold text-blue-700 mb-1">Atendimento AEE?</label>
+              <select value={alunoAEE} onChange={(e) => setAlunoAEE(e.target.value)} className="w-full bg-slate-50/50 border border-slate-200 rounded-lg p-2 text-purple-950 font-semibold">
                 <option value="TODOS">Todos</option>
                 <option value="SIM">Sim (Atendido no AEE)</option>
                 <option value="NAO">Não vinculado</option>
@@ -999,9 +999,9 @@ export const CrossTabulationTab: React.FC<CrossTabulationTabProps> = ({
               <span className="text-[10px] text-amber-800 font-bold block">Transporte Escolar</span>
               <strong className="text-amber-900 font-extrabold">{crossedTransport} ({Math.round((crossedTransport/currentCount)*100)}%)</strong>
             </div>
-            <div className="bg-purple-50 p-2 rounded-xl border border-purple-200">
-              <span className="text-[10px] text-purple-800 font-bold block">Atendidos AEE</span>
-              <strong className="text-purple-900 font-extrabold">{crossedAee} ({Math.round((crossedAee/currentCount)*100)}%)</strong>
+            <div className="bg-slate-50 p-2 rounded-xl border border-slate-200">
+              <span className="text-[10px] text-slate-800 font-bold block">Atendidos AEE</span>
+              <strong className="text-slate-900 font-extrabold">{crossedAee} ({Math.round((crossedAee/currentCount)*100)}%)</strong>
             </div>
             <div className="bg-blue-50 p-2 rounded-xl border border-blue-200">
               <span className="text-[10px] text-blue-800 font-bold block">Tempo Integral</span>
@@ -1059,7 +1059,7 @@ export const CrossTabulationTab: React.FC<CrossTabulationTabProps> = ({
                       <td className="py-2 px-3">
                         {integralStudentsSet.has(st) && <span className="text-emerald-700 font-bold mr-2 bg-emerald-50 px-1.5 py-0.5 rounded">Integral</span>}
                         {hasAEE(st) ? (
-                          <span className="text-purple-700 font-bold bg-purple-50 px-1.5 py-0.5 rounded">AEE Sim</span>
+                          <span className="text-blue-700 font-bold bg-slate-50 px-1.5 py-0.5 rounded">AEE Sim</span>
                         ) : st.deficienciasRaw && st.deficienciasRaw !== '-' ? (
                           <span className="text-amber-700 font-bold bg-amber-50 px-1.5 py-0.5 rounded">PCD</span>
                         ) : (

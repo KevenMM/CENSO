@@ -981,15 +981,15 @@ export const StudentsTab: React.FC<StudentsTabProps> = ({
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Inclusão & Acessibilidade</span>
-            <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-xl bg-slate-50 text-purple-600 flex items-center justify-center font-bold">
               <HeartHandshake className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2">
             <div className="flex items-baseline justify-between">
               <div>
-                <span className="text-2xl font-black text-purple-900 leading-none">{stats.uniqueInclusionCount}</span>
-                <span className="text-[10px] font-bold text-purple-700 ml-1 uppercase">Alunos Únicos</span>
+                <span className="text-2xl font-black text-slate-900 leading-none">{stats.uniqueInclusionCount}</span>
+                <span className="text-[10px] font-bold text-blue-700 ml-1 uppercase">Alunos Únicos</span>
               </div>
               <span className="text-[10px] text-slate-500 font-medium">({stats.total > 0 ? Math.round((stats.uniqueInclusionCount / stats.total) * 100) : 0}%)</span>
             </div>
@@ -998,7 +998,7 @@ export const StudentsTab: React.FC<StudentsTabProps> = ({
               <span>•</span>
               <span className="text-indigo-700 font-bold" title="Transtornos Específicos">{stats.transtornosCount} Transt.</span>
               <span>•</span>
-              <span className="text-purple-700 font-bold" title="Atendimento AEE">{stats.aeeCount} AEE</span>
+              <span className="text-blue-700 font-bold" title="Atendimento AEE">{stats.aeeCount} AEE</span>
             </div>
           </div>
         </div>
@@ -1407,8 +1407,8 @@ export const StudentsTab: React.FC<StudentsTabProps> = ({
                               }}
                               className={`px-2 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer flex items-center gap-1 ${
                                 turmaActive
-                                  ? 'bg-violet-600 text-white border-violet-600 shadow-2xs'
-                                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-violet-50 hover:border-violet-200'
+                                  ? 'bg-blue-600 text-white border-violet-600 shadow-2xs'
+                                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-200'
                               }`}
                               title={`Mostrar apenas os ${tl.count} alunos do ${item.shortLabel} que estudam na turma "${tl.turmaName}"`}
                             >
@@ -1416,7 +1416,7 @@ export const StudentsTab: React.FC<StudentsTabProps> = ({
                               {tl.isFromMulti && (
                                 <span
                                   className={`px-1 rounded text-[9px] font-extrabold ${
-                                    turmaActive ? 'bg-violet-500 text-white' : 'bg-violet-100 text-violet-800'
+                                    turmaActive ? 'bg-slate-500 text-white' : 'bg-violet-100 text-slate-800'
                                   }`}
                                 >
                                   só {item.shortLabel}
@@ -1616,7 +1616,7 @@ export const StudentsTab: React.FC<StudentsTabProps> = ({
                       }}
                       className={`flex-1 py-1 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer text-center border ${
                         active 
-                          ? 'bg-purple-600 text-white border-purple-600 shadow-2xs' 
+                          ? 'bg-blue-600 text-white border-purple-600 shadow-2xs' 
                           : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
                       }`}
                     >
@@ -1939,8 +1939,8 @@ export const StudentsTab: React.FC<StudentsTabProps> = ({
 
                           {/* AEE Badge (Atendimento Educacional Especializado) */}
                           {studentHasAee && (
-                            <span className="px-2 py-0.5 rounded bg-purple-100 text-purple-900 border border-purple-200 text-[10px] font-bold flex items-center gap-1" title="Atendimento Educacional Especializado (AEE)">
-                              <Sparkles className="w-3 h-3 text-purple-700 shrink-0" />
+                            <span className="px-2 py-0.5 rounded bg-purple-100 text-slate-900 border border-slate-200 text-[10px] font-bold flex items-center gap-1" title="Atendimento Educacional Especializado (AEE)">
+                              <Sparkles className="w-3 h-3 text-blue-700 shrink-0" />
                               <span>AEE</span>
                             </span>
                           )}
@@ -1971,7 +1971,7 @@ export const StudentsTab: React.FC<StudentsTabProps> = ({
                                 key={idx}
                                 className={`px-2 py-0.5 rounded font-bold text-[10px] border ${
                                   isAeeTag
-                                    ? 'bg-purple-50 text-purple-800 border-purple-200'
+                                    ? 'bg-slate-50 text-slate-800 border-slate-200'
                                     : isCompTag
                                     ? 'bg-amber-50 text-amber-800 border-amber-200'
                                     : tName.toLowerCase().includes('não informada')

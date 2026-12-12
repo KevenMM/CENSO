@@ -700,8 +700,8 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
     <div className="space-y-8">
       
       {/* Header Banner */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-5 text-slate-800 shadow-xs relative overflow-hidden space-y-4">
-        <div className="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <div className="space-y-4">
+        <div className="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3 pb-3 border-b border-slate-200">
           <div className="flex items-center space-x-3 min-w-0">
             <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl border border-blue-100 shrink-0">
               <ShieldCheck className="w-5 h-5" />
@@ -782,7 +782,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                         integralCompAnalysis.exclusiveAeeStudents
                       );
                     }}
-                    className="ml-1 text-purple-700 font-extrabold underline hover:text-purple-900 cursor-pointer"
+                    className="ml-1 text-blue-700 font-extrabold underline hover:text-slate-900 cursor-pointer"
                     title="Clique para ver os alunos matriculados apenas no AEE"
                   >
                     (+{integralCompAnalysis.exclusiveAeeStudents.length} apenas AEE)
@@ -815,12 +815,12 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             </div>
             <div className="mt-2">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl sm:text-3xl font-black text-slate-900 group-hover:text-emerald-700">
+                <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                   {teachersBySchoolCount}
                 </span>
-                <span className="text-[10px] font-bold text-emerald-700">em sala</span>
+                <span className="text-[11px] font-semibold text-slate-500">em sala</span>
               </div>
-              <div className="flex flex-wrap items-center gap-1 mt-1">
+              <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -832,7 +832,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                       'por_escola'
                     );
                   }}
-                  className="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[9.5px] font-extrabold cursor-pointer transition"
+                  className="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white border border-slate-200 text-[10px] font-semibold cursor-pointer transition"
                   title={`Abrir lista de ${teachersBySchoolCount} profissionais Por Escola (Critério Censo)`}
                 >
                   Por Escola: {teachersBySchoolCount}
@@ -848,14 +848,14 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                       'cpf_unico'
                     );
                   }}
-                  className="px-1.5 py-0.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-[9.5px] font-extrabold cursor-pointer transition"
+                  className="px-2 py-0.5 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 text-[10px] font-semibold cursor-pointer transition"
                   title={`Abrir lista de ${teachersCount} profissionais por CPF Único`}
                 >
                   CPF Único: {teachersCount}
                 </button>
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">
-                <strong className="text-emerald-700">{efetivosBySchoolCount}</strong> efet. | <strong className="text-amber-700">{temporariosBySchoolCount}</strong> temp.
+              <p className="text-[11px] text-slate-500 mt-1.5">
+                <strong className="text-slate-700">{efetivosBySchoolCount}</strong> efet. · <strong className="text-slate-700">{temporariosBySchoolCount}</strong> temp.
               </p>
             </div>
           </div>
@@ -897,16 +897,16 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             </div>
             <div className="mt-2">
               <div className="flex items-baseline space-x-1.5">
-                <span className="text-2xl sm:text-3xl font-black text-slate-900 group-hover:text-purple-700">{deficienciasCount}</span>
-                <span className="text-[10px] font-bold text-purple-700">
+                <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 group-hover:text-blue-700">{deficienciasCount}</span>
+                <span className="text-[11px] font-semibold text-slate-500">
                   Educ. Especial
                 </span>
               </div>
-              <p className="text-[10px] text-slate-600 mt-0.5 font-semibold">
-                <strong className="text-purple-800">{uniqueInclusionCount}</strong> Geral
+              <p className="text-[11px] text-slate-600 mt-0.5 font-medium">
+                <strong className="text-slate-800">{uniqueInclusionCount}</strong> Inclusão Geral
               </p>
-              <p className="text-[9.5px] text-slate-500 leading-tight mt-0.5">
-                <strong className="text-purple-700">{aeeStudentsCount}</strong> em AEE | <strong className="text-amber-700">{comRecursos}</strong> SAEB | <strong className="text-indigo-700">{transtornosCount}</strong> Transt. | <strong className="text-blue-700">{soPcdWithoutTranstornosCount}</strong> Só PCD
+              <p className="text-[10px] text-slate-500 leading-tight mt-0.5">
+                {aeeStudentsCount} AEE · {comRecursos} SAEB · {transtornosCount} Transt. · {soPcdWithoutTranstornosCount} Só PCD
               </p>
             </div>
           </div>
@@ -931,15 +931,15 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             </div>
             <div className="mt-2">
               <div className="flex items-baseline space-x-1.5">
-                <span className="text-2xl sm:text-3xl font-black text-emerald-900">{integralCompAnalysis.totalIntegralCount}</span>
-                <span className="text-[10px] font-bold text-emerald-700">
+                <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">{integralCompAnalysis.totalIntegralCount}</span>
+                <span className="text-[11px] font-semibold text-emerald-700">
                   ({integralCompAnalysis.totalIntegralPct}%)
                 </span>
               </div>
-              <p className="text-[10px] text-emerald-800 mt-0.5 font-bold">
-                <span className="text-sky-800">{integralCompAnalysis.directIntegralCountX} Direto</span> + <span className="text-indigo-800">{integralCompAnalysis.composedIntegralCountY} c/ Comp.</span>
+              <p className="text-[11px] text-slate-600 mt-0.5 font-medium">
+                {integralCompAnalysis.directIntegralCountX} Direto + {integralCompAnalysis.composedIntegralCountY} c/ Comp.
               </p>
-              <p className="text-[10px] text-emerald-700/80 flex items-center gap-0.5">
+              <p className="text-[10px] text-emerald-700 flex items-center gap-0.5 font-medium">
                 <span>Jornada ≥ 35h semanais</span>
                 <ArrowUpRight className="w-3 h-3" />
               </p>
@@ -966,13 +966,13 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             </div>
             <div className="mt-2">
               <div className="flex items-baseline space-x-1.5">
-                <span className="text-2xl sm:text-3xl font-black text-violet-900">{integralCompAnalysis.complementarUniqueCount}</span>
-                <span className="text-[10px] font-bold text-violet-700">Alunos</span>
+                <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 group-hover:text-blue-700">{integralCompAnalysis.complementarUniqueCount}</span>
+                <span className="text-[11px] font-semibold text-slate-500">Alunos</span>
               </div>
-              <p className="text-[10px] text-violet-800 mt-0.5 font-bold">
-                {integralCompAnalysis.complementarTotalEnrollments} matrículas • {integralCompAnalysis.complementarClassesRaw.length} turmas
+              <p className="text-[11px] text-slate-600 mt-0.5 font-medium">
+                {integralCompAnalysis.complementarTotalEnrollments} matrículas · {integralCompAnalysis.complementarClassesRaw.length} turmas
               </p>
-              <p className="text-[10px] text-violet-700/80 flex items-center gap-0.5">
+              <p className="text-[10px] text-blue-700 flex items-center gap-0.5 font-medium">
                 <span>{integralCompAnalysis.complementarReachingIntegral.length} somam 35h+ (Integral)</span>
                 <ArrowUpRight className="w-3 h-3" />
               </p>
@@ -1289,7 +1289,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 bg-purple-50 text-purple-600 rounded-xl border border-purple-200 shrink-0">
+            <div className="p-2.5 bg-slate-50 text-purple-600 rounded-xl border border-slate-200 shrink-0">
               <Accessibility className="w-5 h-5" />
             </div>
             <div>
@@ -1304,7 +1304,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
 
           <div 
             onClick={() => openStudentsDrilldown(`Total de Alunos Únicos em Inclusão (${uniqueInclusionCount})`, `Todos os ${uniqueInclusionCount} estudantes atípicos sem duplicidade de contagem`, uniqueInclusionList)}
-            className="px-3.5 py-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-900 rounded-xl text-xs font-extrabold flex items-center space-x-2 cursor-pointer transition-all shadow-2xs"
+            className="px-3.5 py-1.5 bg-slate-50 hover:bg-purple-100 border border-slate-200 text-slate-900 rounded-xl text-xs font-extrabold flex items-center space-x-2 cursor-pointer transition-all shadow-2xs"
             title="Clique para ver todos os alunos em Inclusão"
           >
             <HeartHandshake className="w-4 h-4 text-purple-600 shrink-0" />
@@ -1341,13 +1341,13 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
 
           <div
             onClick={() => openStudentsDrilldown(`Atendimento AEE (${aeeStudentsCount})`, `Estudantes matriculados ou atendidos em Salas de Recursos / AEE`, aeeList)}
-            className="bg-purple-50/80 hover:bg-purple-100/90 p-3.5 rounded-2xl border border-purple-200 cursor-pointer transition-all text-left group shadow-2xs"
+            className="bg-slate-50/80 hover:bg-purple-100/90 p-3.5 rounded-2xl border border-slate-200 cursor-pointer transition-all text-left group shadow-2xs"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-purple-900 uppercase tracking-tight">Atendimento AEE</span>
+              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-tight">Atendimento AEE</span>
               <Users className="w-4 h-4 text-purple-600 group-hover:scale-110 transition-transform" />
             </div>
-            <p className="text-3xl font-black text-purple-800 mt-1">{aeeStudentsCount}</p>
+            <p className="text-3xl font-black text-slate-800 mt-1">{aeeStudentsCount}</p>
             <p className="text-[10px] text-purple-600 font-medium mt-0.5">Salas de Recursos AEE</p>
           </div>
 
@@ -1612,7 +1612,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                   <Brain className="w-4 h-4 text-purple-600" />
                   <span>Detalhamento por Diagnóstico & Laudo</span>
                 </h4>
-                <span className="text-[10px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold text-blue-700 bg-purple-100 px-2 py-0.5 rounded-full">
                   {diagnosticBreakdown.length} Diagnósticos Mapeados
                 </span>
               </div>
@@ -1633,7 +1633,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                       <div className="flex items-center space-x-2.5 min-w-0">
                         <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: cat.color }} />
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-slate-900 group-hover:text-purple-700 truncate">
+                          <p className="text-xs font-bold text-slate-900 group-hover:text-blue-700 truncate">
                             {cat.label}
                           </p>
                           <p className="text-[10px] text-slate-500 truncate">{cat.description}</p>
@@ -1801,10 +1801,10 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                   <div
                     key={idx}
                     onClick={() => openStudentsDrilldown(`Alunos em Inclusão (${item.etapa})`, `Inclusão na etapa ${item.etapa}`, item.list)}
-                    className="p-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-lg text-center flex-1 min-w-[70px] cursor-pointer transition-all"
+                    className="p-1.5 bg-slate-50 hover:bg-purple-100 border border-slate-200 rounded-lg text-center flex-1 min-w-[70px] cursor-pointer transition-all"
                   >
                     <p className="font-bold text-purple-950 text-[10px] truncate">{item.etapa}</p>
-                    <p className="text-xs font-black text-purple-700">{item.qtd} <span className="text-[9px] font-normal text-purple-500">({pct}%)</span></p>
+                    <p className="text-xs font-black text-blue-700">{item.qtd} <span className="text-[9px] font-normal text-purple-500">({pct}%)</span></p>
                   </div>
                 );
               })}
@@ -1819,7 +1819,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                   <Building className="w-4 h-4 text-purple-600" />
                   <span>Turmas com Maior Demanda de Inclusão</span>
                 </h4>
-                <span className="text-[10px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold text-blue-700 bg-purple-100 px-2 py-0.5 rounded-full">
                   {classInclusionList.length} turmas
                 </span>
               </div>
@@ -1835,7 +1835,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                     className="p-2 bg-white border border-slate-200 hover:border-purple-300 rounded-lg cursor-pointer transition-all flex items-center justify-between group"
                   >
                     <div className="min-w-0">
-                      <p className="font-bold text-slate-900 group-hover:text-purple-700 truncate">
+                      <p className="font-bold text-slate-900 group-hover:text-blue-700 truncate">
                         {c.nomeTurma}
                       </p>
                       <p className="text-[10px] text-slate-500 truncate">
@@ -1844,7 +1844,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                     </div>
 
                     <div className="flex items-center space-x-2 shrink-0">
-                      <span className="px-2 py-0.5 bg-purple-100 text-purple-800 rounded-md font-black text-xs">
+                      <span className="px-2 py-0.5 bg-purple-100 text-slate-800 rounded-md font-black text-xs">
                         {c.uniqueInclusionCount} {c.uniqueInclusionCount === 1 ? 'aluno' : 'alunos'}
                       </span>
                       <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-purple-600" />
@@ -1880,7 +1880,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                 supportAnalysis.allSupportProfessionals.flatMap(a => a.rawRecords.slice(0, 1)),
                 'cpf_unico'
               )}
-              className="px-3 py-1.5 bg-white hover:bg-purple-50 border border-slate-200 hover:border-purple-300 rounded-xl text-xs font-extrabold text-purple-800 cursor-pointer flex items-center gap-1.5 shadow-2xs transition-all"
+              className="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-purple-300 rounded-xl text-xs font-extrabold text-slate-800 cursor-pointer flex items-center gap-1.5 shadow-2xs transition-all"
             >
               <Users className="w-3.5 h-3.5 text-purple-600" />
               <span>Ver {supportAnalysis.totalSupportProfessionals} Profissionais de Apoio</span>
@@ -2235,7 +2235,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                   <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10px]">
                     {item.Matutino > 0 && <span className="text-blue-700 font-bold">Mat: {item.Matutino}</span>}
                     {item.Vespertino > 0 && <span className="text-amber-700 font-bold">Vesp: {item.Vespertino}</span>}
-                    {item.Noturno > 0 && <span className="text-purple-700 font-bold">Not: {item.Noturno}</span>}
+                    {item.Noturno > 0 && <span className="text-blue-700 font-bold">Not: {item.Noturno}</span>}
                     {item.Integral > 0 && <span className="text-emerald-700 font-bold">Integ: {item.Integral}</span>}
                   </div>
                 </div>
@@ -2903,7 +2903,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
       <div className="bg-white border border-slate-200 rounded-2xl p-5 text-slate-800 shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 bg-violet-50 text-violet-600 rounded-xl border border-violet-200 shrink-0">
+            <div className="p-2.5 bg-slate-50 text-violet-600 rounded-xl border border-slate-200 shrink-0">
               <Puzzle className="w-5 h-5" />
             </div>
             <div>
@@ -2920,7 +2920,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             <button
               type="button"
               onClick={() => onNavigateTab('complementar')}
-              className="px-4 py-2 bg-violet-600 hover:bg-violet-500 text-white rounded-xl text-xs font-extrabold flex items-center space-x-2 cursor-pointer transition-all shadow-xs shrink-0"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-extrabold flex items-center space-x-2 cursor-pointer transition-all shadow-xs shrink-0"
             >
               <Puzzle className="w-4 h-4" />
               <span>Abrir Aba de Atividade Complementar</span>
@@ -2937,11 +2937,11 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
               `Total de ${integralCompAnalysis.complementarTotalEnrollments} matrículas em turmas/oficinas de Atividade Complementar`,
               integralCompAnalysis.complementarUniqueStudents
             )}
-            className="p-4 bg-violet-50/90 hover:bg-violet-100/80 border border-violet-300 rounded-2xl cursor-pointer transition-all space-y-1"
+            className="p-4 bg-slate-50/90 hover:bg-violet-100/80 border border-violet-300 rounded-2xl cursor-pointer transition-all space-y-1"
           >
-            <span className="text-[11px] font-extrabold text-violet-900 uppercase">Alunos Únicos no Contraturno</span>
-            <p className="text-3xl font-black text-violet-800">{integralCompAnalysis.complementarUniqueCount}</p>
-            <p className="text-[11px] text-violet-700 font-semibold">
+            <span className="text-[11px] font-extrabold text-slate-900 uppercase">Alunos Únicos no Contraturno</span>
+            <p className="text-3xl font-black text-slate-800">{integralCompAnalysis.complementarUniqueCount}</p>
+            <p className="text-[11px] text-blue-700 font-semibold">
               {integralCompAnalysis.complementarTotalEnrollments} matrículas em oficinas ({integralCompAnalysis.complementarMultiWorkshopStudents.length} em 2+ oficinas)
             </p>
           </div>

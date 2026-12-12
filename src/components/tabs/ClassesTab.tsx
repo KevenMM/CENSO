@@ -2001,7 +2001,7 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
                   : defInfo.statusType === 'materias_faltando'
                   ? 'border-amber-300 hover:border-amber-400 bg-amber-50/20'
                   : cls.isAEE
-                  ? 'border-purple-200 hover:border-purple-300 bg-purple-50/10'
+                  ? 'border-slate-200 hover:border-purple-300 bg-slate-50/10'
                   : cls.isEJA
                   ? 'border-indigo-200 hover:border-indigo-300 bg-indigo-50/10'
                   : cls.isIntegral
@@ -2034,7 +2034,7 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
                   {/* Shift Badge */}
                   <div className="flex flex-col items-end gap-1 shrink-0">
                     {cls.isAEE ? (
-                      <span className="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 font-bold border border-purple-200 text-[10px] whitespace-nowrap">
+                      <span className="px-2.5 py-0.5 rounded-full bg-slate-50 text-blue-700 font-bold border border-slate-200 text-[10px] whitespace-nowrap">
                         AEE Especial
                       </span>
                     ) : cls.isIntegral ? (
@@ -2240,7 +2240,7 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
 
                 <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-2xl">
                   <span className="block text-slate-500 text-[10px] font-bold uppercase">Corpo Docente</span>
-                  <strong className="text-lg font-extrabold text-purple-700">{selectedClassForModal.teachersAssigned.length}</strong>
+                  <strong className="text-lg font-extrabold text-blue-700">{selectedClassForModal.teachersAssigned.length}</strong>
                   <span className="block text-[10px] text-slate-500 mt-0.5">docentes alocados</span>
                 </div>
 
@@ -2465,19 +2465,19 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
 
                       {/* Table 3: Situação Funcional Não Informada / A Definir (3º Bloco) */}
                       <div className="space-y-1.5">
-                        <div className="flex items-center space-x-2 text-xs font-bold text-slate-800 bg-purple-50/90 text-purple-950 px-3 py-1.5 rounded-lg border border-purple-200">
+                        <div className="flex items-center space-x-2 text-xs font-bold text-slate-800 bg-slate-50/90 text-purple-950 px-3 py-1.5 rounded-lg border border-slate-200">
                           <HelpCircle className="w-3.5 h-3.5 text-purple-600 shrink-0" />
                           <span>3. Situação Funcional Não Informada / A Definir</span>
-                          <span className="ml-auto bg-purple-200 text-purple-900 px-2 py-0.5 rounded-full text-[10px] font-extrabold">
+                          <span className="ml-auto bg-purple-200 text-slate-900 px-2 py-0.5 rounded-full text-[10px] font-extrabold">
                             {naoInformadosModal.length}
                           </span>
                         </div>
 
                         {naoInformadosModal.length > 0 ? (
-                          <div className="border border-purple-200 bg-purple-50/20 rounded-xl overflow-hidden text-xs">
+                          <div className="border border-slate-200 bg-slate-50/20 rounded-xl overflow-hidden text-xs">
                             <table className="w-full text-left border-collapse">
                               <thead>
-                                <tr className="bg-purple-100/60 text-purple-950 font-bold border-b border-purple-200">
+                                <tr className="bg-purple-100/60 text-purple-950 font-bold border-b border-slate-200">
                                   <th className="p-2.5">Nome do Profissional</th>
                                   <th className="p-2.5">Disciplinas / Componentes</th>
                                   <th className="p-2.5">Função / Cargo</th>
@@ -2602,7 +2602,7 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
                               </td>
                               <td className="p-2.5">
                                 {st.hasAEE ? (
-                                  <span className="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold text-[10px] inline-block">
+                                  <span className="px-2 py-0.5 rounded bg-purple-100 text-slate-800 font-bold text-[10px] inline-block">
                                     Sim {tipoAeeClean ? `(${tipoAeeClean})` : ''}
                                   </span>
                                 ) : (

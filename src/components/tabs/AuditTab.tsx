@@ -480,7 +480,7 @@ export const AuditTab: React.FC<AuditTabProps> = ({
           {onOpenAuditReportsModal && (
             <button
               onClick={onOpenAuditReportsModal}
-              className="px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white border border-purple-500 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer shadow-xs"
+              className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white border border-purple-500 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer shadow-xs"
             >
               <ShieldCheck className="w-4 h-4 text-purple-200" />
               <span>Gerar Relatório de Erros & Auditoria Cruzada</span>
@@ -745,11 +745,11 @@ export const AuditTab: React.FC<AuditTabProps> = ({
             onClick={() => setShowUnknown(!showUnknown)}
             className={`px-3 py-2 rounded-xl text-xs font-bold border transition-all flex items-center space-x-2 cursor-pointer ${
               showUnknown
-                ? 'bg-purple-500/20 text-purple-300 border-purple-500/40 shadow-xs'
+                ? 'bg-slate-500/20 text-purple-300 border-purple-500/40 shadow-xs'
                 : 'bg-slate-50 text-slate-500 border-slate-200 hover:text-slate-700'
             }`}
           >
-            <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${showUnknown ? 'bg-purple-500 border-purple-400 text-slate-950' : 'border-slate-200'}`}>
+            <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${showUnknown ? 'bg-slate-500 border-purple-400 text-slate-950' : 'border-slate-200'}`}>
               {showUnknown && <CheckCircle2 className="w-3 h-3 stroke-[3]" />}
             </div>
             <span>Sem Data Nasc. ({auditResult.ageDistribution.unknownCount})</span>

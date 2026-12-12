@@ -416,12 +416,12 @@ export const YearComparisonTab: React.FC<YearComparisonTabProps> = ({ school, he
           <div className="mt-2 flex items-center justify-between gap-2">
             <div>
               <p className="text-xs text-slate-500">{yr1}: <strong className="text-slate-800">{sA.aeeStudents}</strong></p>
-              <p className="text-lg font-extrabold text-purple-700">{yr2}: {sB.aeeStudents}</p>
+              <p className="text-lg font-extrabold text-blue-700">{yr2}: {sB.aeeStudents}</p>
             </div>
             {renderDiffBadge(
               aeeDiff,
               aeePct,
-              'bg-purple-50 text-purple-700 border-purple-200',
+              'bg-slate-50 text-blue-700 border-slate-200',
               'bg-slate-100 text-slate-700 border-slate-200'
             )}
           </div>

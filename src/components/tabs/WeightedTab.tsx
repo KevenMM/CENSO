@@ -806,7 +806,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
           <div className="mt-3 pt-2 border-t border-slate-100 flex items-center text-2xs text-slate-600 font-medium">
             <span>Integral: <strong className="text-slate-900">{calculations.integralPhysicalCount}</strong></span>
             <span className="mx-1">•</span>
-            <span>AEE: <strong className="text-purple-700">{categorization.studentsWithAEECount}</strong></span>
+            <span>AEE: <strong className="text-blue-700">{categorization.studentsWithAEECount}</strong></span>
           </div>
         </div>
 
@@ -946,7 +946,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
       <div className="bg-white border border-slate-200 rounded-2xl p-6 text-slate-900 shadow-xs">
         <div className="flex items-center justify-between cursor-pointer" onClick={() => setShowSimulator(!showSimulator)}>
           <div className="flex items-center space-x-3">
-            <div className="p-2 bg-purple-500/20 border border-purple-500/40 rounded-xl text-purple-300 shrink-0">
+            <div className="p-2 bg-slate-500/20 border border-purple-500/40 rounded-xl text-purple-300 shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
@@ -1223,7 +1223,7 @@ export const WeightedTab: React.FC<WeightedTabProps> = ({
                           ? 'bg-blue-100 text-blue-800 border border-blue-200' 
                           : row.jornada === 'Parcial' 
                             ? 'bg-slate-100 text-slate-700' 
-                            : 'bg-purple-100 text-purple-800'
+                            : 'bg-purple-100 text-slate-800'
                       }`}>
                         {row.jornada}
                       </span>
