@@ -480,7 +480,13 @@ export function App() {
       setSelectedYear(importedYear);
     }
     setIsFolderModalOpen(false);
+    addToast('Pastas importadas com sucesso', `${updatedSchools.length} escola(s) atualizada(s)`);
   };
+
+  const auditAlertsCount = useMemo(() => {
+    if (!currentDataset) return 0;
+    return runDatasetAudit(currentDataset).totalAlerts;
+  }, [currentDataset]);
 
   if (schools.length === 0) {
     return (
@@ -592,11 +598,6 @@ export function App() {
     const schoolCount = currentDataset?.teachersSchoolEnrollmentsCount || uniqueCount;
     return schoolCount > uniqueCount ? `${schoolCount}/${uniqueCount}` : String(uniqueCount);
   })();
-
-  const auditAlertsCount = useMemo(() => {
-    if (!currentDataset) return 0;
-    return runDatasetAudit(currentDataset).totalAlerts;
-  }, [currentDataset]);
 
   const activeTabLabelMap: Partial<Record<ActiveTab, string>> = {
     overview: 'Visão Geral',
