@@ -8,6 +8,7 @@ export default defineConfig(() => {
   const isLocalDesktop = process.env.LOCAL_DESKTOP === 'true';
 
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
